@@ -24,6 +24,10 @@ describe('predictWords', () => {
       expect(predictWords([], [], 3)).toEqual(FALLBACK_WORDS.slice(0, 3));
    });
 
+   it('keeps the pronoun I upper-case', () => {
+      expect(predictWords([], ['I want tea'], 1)).toEqual(['I']);
+   });
+
    it('returns no repeats', () => {
       const words = predictWords(['i'], ['i want want want'], 6);
       expect(new Set(words).size).toBe(words.length);

@@ -43,7 +43,8 @@ export function predictWords(current: readonly string[], history: readonly strin
       });
    }
    const ordered = [...rankCounts(followers), ...rankCounts(frequent), ...FALLBACK_WORDS];
-   return [...new Set(ordered)].slice(0, limit);
+   // toWords lower-cases everything; the pronoun "I" must stay upper-case.
+   return [...new Set(ordered)].slice(0, limit).map((word) => ((word === 'i') ? 'I' : word));
 }
 
 /**
