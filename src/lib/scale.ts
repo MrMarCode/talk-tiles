@@ -21,7 +21,9 @@ export function clampScale(value: unknown, fallback = 1): number {
       return fallback;
    }
    const clamped = Math.min(Math.max(num, SCALE_MIN), SCALE_MAX);
-   return Math.round(clamped / SCALE_STEP) * SCALE_STEP;
+   const stepsPerUnit = Math.round(1 / SCALE_STEP);
+   // Divide last: 12 * 0.05 gives 0.6000000000000001, 12 / 20 gives 0.6.
+   return Math.round(clamped * stepsPerUnit) / stepsPerUnit;
 }
 
 export function scalePx(basePx: number, scale: number): number {
