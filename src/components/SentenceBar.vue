@@ -38,7 +38,8 @@ const emit = defineEmits<{ speak: []; showBig: []; deleteLast: []; clear: [] }>(
    display: flex;
    align-items: stretch;
    gap: var(--gap);
-   height: var(--bar-height);
+   /* Caps keep room for the board when a big scale meets a short screen. */
+   height: min(var(--bar-height), 19vh);
    padding: var(--gap);
    padding-top: max(var(--gap), env(safe-area-inset-top));
    background: var(--surface);

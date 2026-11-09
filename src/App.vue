@@ -296,7 +296,7 @@ function closeSettings(): void {
 
 .core {
    flex: 0 0 auto;
-   height: var(--core-height);
+   height: min(var(--core-height), 13vh);
    display: grid;
    grid-template-columns: repeat(var(--count), minmax(0, 1fr));
    gap: calc(var(--gap) * 0.6);
@@ -311,7 +311,7 @@ function closeSettings(): void {
 
 .nav {
    flex: 0 0 auto;
-   height: var(--nav-height);
+   height: min(var(--nav-height), 10vh);
    display: flex;
    align-items: stretch;
    gap: var(--gap);

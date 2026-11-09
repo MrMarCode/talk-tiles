@@ -38,8 +38,9 @@ const colorClass = computed(() => `c-${props.color ?? 'gray'}`);
    container-type: size;
    width: 100%;
    height: 100%;
-   min-width: var(--tile-min);
-   min-height: var(--tile-min);
+   /* No min size here: a big grid at a big scale must shrink tiles, not overlap them. */
+   min-width: 0;
+   min-height: 0;
    padding: calc(var(--gap) * 0.5);
    border: 4px solid var(--cat);
    border-radius: var(--radius);

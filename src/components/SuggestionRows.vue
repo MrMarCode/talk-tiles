@@ -38,7 +38,7 @@ const emit = defineEmits<{ pickSentence: [text: string]; pickWord: [word: string
    flex: 0 0 auto;
    display: flex;
    gap: calc(var(--gap) * 0.6);
-   height: var(--suggest-height);
+   height: min(var(--suggest-height), 8vh);
    margin: var(--gap) var(--gap) 0;
    overflow: hidden;
 }
