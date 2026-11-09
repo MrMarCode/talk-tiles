@@ -1,0 +1,1220 @@
+{
+  "core": [
+    {
+      "label": "I",
+      "icon": 6632,
+      "search": "I"
+    },
+    {
+      "label": "you",
+      "icon": 6625
+    },
+    {
+      "label": "want",
+      "icon": 5441
+    },
+    {
+      "label": "don't",
+      "icon": 5526,
+      "search": "no"
+    },
+    {
+      "label": "like",
+      "icon": 37826
+    },
+    {
+      "label": "more",
+      "icon": 5508
+    },
+    {
+      "label": "go",
+      "icon": 8142
+    },
+    {
+      "label": "help",
+      "icon": 32648
+    },
+    {
+      "label": "yes",
+      "icon": 5584
+    },
+    {
+      "label": "no",
+      "icon": 5526
+    }
+  ],
+  "categories": [
+    {
+      "id": "quick",
+      "label": "Yes / No",
+      "icon": 5584,
+      "search": "yes",
+      "color": "red",
+      "grid": {
+        "cols": 2,
+        "rows": 2
+      },
+      "tiles": [
+        {
+          "label": "Yes",
+          "icon": 5584
+        },
+        {
+          "label": "No",
+          "icon": 5526
+        },
+        {
+          "label": "I don't know",
+          "icon": 7180,
+          "search": "I don't know"
+        },
+        {
+          "label": "Stop",
+          "speak": "Stop, please.",
+          "icon": 7196,
+          "search": "stop"
+        }
+      ]
+    },
+    {
+      "id": "needs",
+      "label": "Needs & Help",
+      "icon": 32648,
+      "search": "help",
+      "color": "green",
+      "tiles": [
+        {
+          "label": "bathroom",
+          "speak": "I need the bathroom.",
+          "icon": 5921,
+          "search": "toilet"
+        },
+        {
+          "label": "I need help",
+          "speak": "I need help.",
+          "icon": 32648,
+          "search": "help"
+        },
+        {
+          "label": "hungry",
+          "speak": "I'm hungry.",
+          "icon": 4962,
+          "search": "hungry"
+        },
+        {
+          "label": "thirsty",
+          "speak": "I'm thirsty.",
+          "icon": 4963,
+          "search": "thirsty"
+        },
+        {
+          "label": "tired",
+          "speak": "I'm tired.",
+          "icon": 35537,
+          "search": "tired"
+        },
+        {
+          "label": "rest",
+          "speak": "I want to rest.",
+          "icon": 16643,
+          "search": "rest"
+        },
+        {
+          "label": "I need a break",
+          "speak": "I need a break.",
+          "icon": 38213,
+          "search": "break"
+        },
+        {
+          "label": "hot",
+          "speak": "I'm hot.",
+          "icon": 2300,
+          "search": "hot"
+        },
+        {
+          "label": "cold",
+          "speak": "I'm cold.",
+          "icon": 35557,
+          "search": "cold"
+        },
+        {
+          "label": "too loud",
+          "speak": "It's too loud.",
+          "icon": 7157,
+          "search": "noise"
+        },
+        {
+          "label": "I feel sick",
+          "speak": "I feel sick.",
+          "icon": 7040,
+          "search": "sick"
+        },
+        {
+          "label": "medicine",
+          "speak": "I need my medicine.",
+          "icon": 8163,
+          "search": "medicine"
+        },
+        {
+          "label": "change position",
+          "speak": "Please help me change position.",
+          "icon": 6630,
+          "search": "turn"
+        },
+        {
+          "label": "glasses",
+          "speak": "My glasses, please.",
+          "icon": 3329,
+          "search": "glasses"
+        },
+        {
+          "label": "phone",
+          "speak": "My phone, please.",
+          "icon": 25269,
+          "search": "mobile phone"
+        },
+        {
+          "label": "blanket",
+          "speak": "A blanket, please.",
+          "icon": 2459,
+          "search": "blanket"
+        },
+        {
+          "label": "light on",
+          "speak": "Please turn the light on.",
+          "icon": 8619,
+          "search": "light"
+        },
+        {
+          "label": "quiet",
+          "speak": "I want some quiet.",
+          "icon": 5936,
+          "search": "silence"
+        },
+        {
+          "label": "stop",
+          "speak": "stop",
+          "icon": 7196,
+          "search": "stop"
+        },
+        {
+          "label": "finished",
+          "speak": "I'm finished.",
+          "icon": 28429,
+          "search": "finished"
+        }
+      ]
+    },
+    {
+      "id": "feelings",
+      "label": "Feelings",
+      "icon": 12359,
+      "search": "emotions",
+      "color": "yellow",
+      "tiles": [
+        {
+          "label": "happy",
+          "icon": 35533
+        },
+        {
+          "label": "sad",
+          "icon": 35545
+        },
+        {
+          "label": "angry",
+          "icon": 35539
+        },
+        {
+          "label": "scared",
+          "icon": 35535
+        },
+        {
+          "label": "tired",
+          "icon": 35537
+        },
+        {
+          "label": "bored",
+          "icon": 35531
+        },
+        {
+          "label": "excited",
+          "icon": 39090
+        },
+        {
+          "label": "worried",
+          "icon": 26985
+        },
+        {
+          "label": "calm",
+          "icon": 31310
+        },
+        {
+          "label": "lonely",
+          "icon": 7253
+        },
+        {
+          "label": "nervous",
+          "icon": 30391,
+          "search": "nervous"
+        },
+        {
+          "label": "okay",
+          "speak": "okay",
+          "icon": 5397,
+          "search": "ok"
+        },
+        {
+          "label": "sick",
+          "icon": 7040
+        },
+        {
+          "label": "confused",
+          "icon": 2352
+        },
+        {
+          "label": "proud",
+          "icon": 31408
+        },
+        {
+          "label": "embarrassed",
+          "icon": 6922
+        },
+        {
+          "label": "in pain",
+          "speak": "in pain",
+          "icon": 2367,
+          "search": "pain"
+        },
+        {
+          "label": "better",
+          "icon": 11470
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "label": "Eat & Drink",
+      "icon": 4610,
+      "search": "food",
+      "color": "orange",
+      "tiles": [
+        {
+          "label": "eat",
+          "icon": 6456
+        },
+        {
+          "label": "drink",
+          "icon": 6061
+        },
+        {
+          "label": "water",
+          "icon": 32464
+        },
+        {
+          "label": "coffee",
+          "icon": 24479
+        },
+        {
+          "label": "tea",
+          "icon": 29802
+        },
+        {
+          "label": "juice",
+          "icon": 11461
+        },
+        {
+          "label": "milk",
+          "icon": 2445
+        },
+        {
+          "label": "breakfast",
+          "icon": 4626
+        },
+        {
+          "label": "lunch",
+          "icon": 4611
+        },
+        {
+          "label": "dinner",
+          "icon": 4592
+        },
+        {
+          "label": "snack",
+          "icon": 4694
+        },
+        {
+          "label": "bread",
+          "icon": 2494
+        },
+        {
+          "label": "soup",
+          "icon": 2573
+        },
+        {
+          "label": "fruit",
+          "icon": 28339
+        },
+        {
+          "label": "banana",
+          "icon": 2530
+        },
+        {
+          "label": "apple",
+          "icon": 2462
+        },
+        {
+          "label": "chicken",
+          "icon": 4952
+        },
+        {
+          "label": "pasta",
+          "icon": 8652
+        },
+        {
+          "label": "rice",
+          "icon": 6911
+        },
+        {
+          "label": "pizza",
+          "icon": 2527
+        },
+        {
+          "label": "ice cream",
+          "icon": 3348
+        },
+        {
+          "label": "chocolate",
+          "icon": 25940
+        },
+        {
+          "label": "hot food",
+          "speak": "hot",
+          "icon": 38744,
+          "search": "hot"
+        },
+        {
+          "label": "cold drink",
+          "speak": "cold",
+          "icon": 4652,
+          "search": "cold"
+        },
+        {
+          "label": "straw",
+          "speak": "a straw",
+          "icon": 6164,
+          "search": "straw"
+        },
+        {
+          "label": "all done",
+          "speak": "I'm all done.",
+          "icon": 28429,
+          "search": "finished"
+        }
+      ]
+    },
+    {
+      "id": "body",
+      "label": "Body & Pain",
+      "icon": 6473,
+      "search": "body",
+      "color": "pink",
+      "tiles": [
+        {
+          "label": "it hurts",
+          "speak": "It hurts.",
+          "icon": 2367,
+          "search": "pain"
+        },
+        {
+          "label": "here",
+          "speak": "here",
+          "icon": 6612,
+          "search": "point"
+        },
+        {
+          "label": "head",
+          "icon": 2673
+        },
+        {
+          "label": "eyes",
+          "icon": 2876
+        },
+        {
+          "label": "ears",
+          "icon": 2871
+        },
+        {
+          "label": "mouth",
+          "icon": 2663
+        },
+        {
+          "label": "tooth",
+          "icon": 10267
+        },
+        {
+          "label": "throat",
+          "icon": 3332
+        },
+        {
+          "label": "chest",
+          "icon": 2853
+        },
+        {
+          "label": "tummy",
+          "speak": "tummy",
+          "icon": 2786,
+          "search": "belly"
+        },
+        {
+          "label": "back",
+          "icon": 2748
+        },
+        {
+          "label": "arm",
+          "icon": 2669
+        },
+        {
+          "label": "hand",
+          "icon": 28431
+        },
+        {
+          "label": "leg",
+          "icon": 8666
+        },
+        {
+          "label": "foot",
+          "icon": 25327
+        },
+        {
+          "label": "itchy",
+          "speak": "itchy",
+          "icon": 11356,
+          "search": "itch"
+        },
+        {
+          "label": "dizzy",
+          "icon": 2464
+        },
+        {
+          "label": "can't breathe",
+          "speak": "I can't breathe.",
+          "icon": 34377,
+          "search": "breathe"
+        },
+        {
+          "label": "a little",
+          "icon": 5546
+        },
+        {
+          "label": "a lot",
+          "icon": 7168
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "label": "People",
+      "icon": 7116,
+      "search": "people",
+      "color": "yellow",
+      "tiles": [
+        {
+          "label": "me",
+          "speak": "me",
+          "icon": 6632,
+          "search": "I"
+        },
+        {
+          "label": "you",
+          "icon": 6625
+        },
+        {
+          "label": "mom",
+          "icon": 2458
+        },
+        {
+          "label": "dad",
+          "icon": 31146
+        },
+        {
+          "label": "family",
+          "icon": 38351
+        },
+        {
+          "label": "friend",
+          "icon": 25790
+        },
+        {
+          "label": "nurse",
+          "icon": 6050
+        },
+        {
+          "label": "doctor",
+          "icon": 6561
+        },
+        {
+          "label": "carer",
+          "speak": "carer",
+          "icon": 2476,
+          "search": "caregiver"
+        },
+        {
+          "label": "husband",
+          "icon": 8111
+        },
+        {
+          "label": "wife",
+          "icon": 8110
+        },
+        {
+          "label": "son",
+          "icon": 9887
+        },
+        {
+          "label": "daughter",
+          "icon": 9885
+        },
+        {
+          "label": "brother",
+          "icon": 2423
+        },
+        {
+          "label": "sister",
+          "icon": 2422
+        },
+        {
+          "label": "grandma",
+          "speak": "grandma",
+          "icon": 23710,
+          "search": "grandmother"
+        },
+        {
+          "label": "grandpa",
+          "speak": "grandpa",
+          "icon": 23718,
+          "search": "grandfather"
+        },
+        {
+          "label": "baby",
+          "icon": 6060
+        }
+      ]
+    },
+    {
+      "id": "places",
+      "label": "Places",
+      "icon": 32598,
+      "search": "places",
+      "color": "purple",
+      "tiles": [
+        {
+          "label": "home",
+          "icon": 6964
+        },
+        {
+          "label": "bed",
+          "icon": 25900
+        },
+        {
+          "label": "bedroom",
+          "icon": 5988
+        },
+        {
+          "label": "bathroom",
+          "icon": 5921
+        },
+        {
+          "label": "kitchen",
+          "icon": 10752
+        },
+        {
+          "label": "living room",
+          "icon": 6211
+        },
+        {
+          "label": "outside",
+          "icon": 5475
+        },
+        {
+          "label": "garden",
+          "icon": 2974
+        },
+        {
+          "label": "shop",
+          "icon": 35695
+        },
+        {
+          "label": "hospital",
+          "icon": 37408
+        },
+        {
+          "label": "car",
+          "icon": 2339
+        },
+        {
+          "label": "park",
+          "icon": 2859
+        },
+        {
+          "label": "church",
+          "icon": 3118
+        },
+        {
+          "label": "school",
+          "icon": 32446
+        },
+        {
+          "label": "work",
+          "icon": 6624
+        },
+        {
+          "label": "doctor's office",
+          "speak": "the doctor's office",
+          "icon": 34880,
+          "search": "medical office"
+        }
+      ]
+    },
+    {
+      "id": "activities",
+      "label": "Activities",
+      "icon": 11653,
+      "search": "leisure",
+      "color": "green",
+      "tiles": [
+        {
+          "label": "watch TV",
+          "speak": "watch TV",
+          "icon": 25498,
+          "search": "television"
+        },
+        {
+          "label": "music",
+          "icon": 24791
+        },
+        {
+          "label": "read",
+          "icon": 7141
+        },
+        {
+          "label": "walk",
+          "icon": 29951
+        },
+        {
+          "label": "sleep",
+          "icon": 6479
+        },
+        {
+          "label": "play",
+          "icon": 23392
+        },
+        {
+          "label": "draw",
+          "icon": 8088
+        },
+        {
+          "label": "call",
+          "speak": "call",
+          "icon": 26479,
+          "search": "telephone"
+        },
+        {
+          "label": "video call",
+          "speak": "video call",
+          "icon": 8537,
+          "search": "video call"
+        },
+        {
+          "label": "go out",
+          "speak": "go out",
+          "icon": 2806,
+          "search": "go out"
+        },
+        {
+          "label": "sit up",
+          "speak": "sit up",
+          "icon": 6611,
+          "search": "sit"
+        },
+        {
+          "label": "lie down",
+          "speak": "lie down",
+          "icon": 6027,
+          "search": "lie down"
+        },
+        {
+          "label": "pray",
+          "icon": 24368
+        },
+        {
+          "label": "cook",
+          "icon": 30526
+        },
+        {
+          "label": "garden",
+          "speak": "garden",
+          "icon": 37209,
+          "search": "gardening"
+        },
+        {
+          "label": "puzzle",
+          "icon": 2540
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "label": "Questions",
+      "icon": 9847,
+      "search": "question",
+      "color": "purple",
+      "tiles": [
+        {
+          "label": "what?",
+          "speak": "what",
+          "icon": 22620,
+          "search": "what"
+        },
+        {
+          "label": "where?",
+          "speak": "where",
+          "icon": 7764,
+          "search": "where"
+        },
+        {
+          "label": "who?",
+          "speak": "who",
+          "icon": 9853,
+          "search": "who"
+        },
+        {
+          "label": "when?",
+          "speak": "when",
+          "icon": 32874,
+          "search": "when"
+        },
+        {
+          "label": "why?",
+          "speak": "why",
+          "icon": 36719,
+          "search": "why"
+        },
+        {
+          "label": "how?",
+          "speak": "how",
+          "icon": 22619,
+          "search": "how"
+        },
+        {
+          "label": "?",
+          "speak": "?",
+          "icon": 9847,
+          "search": "question"
+        },
+        {
+          "label": "What time is it?",
+          "speak": "What time is it?",
+          "icon": 5561,
+          "search": "clock"
+        },
+        {
+          "label": "Who is coming?",
+          "speak": "Who is coming?",
+          "icon": 27126,
+          "search": "visit"
+        },
+        {
+          "label": "Can you help me?",
+          "speak": "Can you help me?",
+          "icon": 32648,
+          "search": "help"
+        },
+        {
+          "label": "Where are we going?",
+          "speak": "Where are we going?",
+          "icon": 8142,
+          "search": "go"
+        },
+        {
+          "label": "What's for dinner?",
+          "speak": "What's for dinner?",
+          "icon": 4592,
+          "search": "dinner"
+        }
+      ]
+    },
+    {
+      "id": "chat",
+      "label": "Chat",
+      "icon": 23402,
+      "search": "conversation",
+      "color": "blue",
+      "phrase": true,
+      "tiles": [
+        {
+          "label": "Hello",
+          "speak": "Hello!",
+          "icon": 6522,
+          "search": "hello"
+        },
+        {
+          "label": "Goodbye",
+          "speak": "Goodbye!",
+          "icon": 6028,
+          "search": "goodbye"
+        },
+        {
+          "label": "Thank you",
+          "speak": "Thank you.",
+          "icon": 8129,
+          "search": "thank you"
+        },
+        {
+          "label": "Please",
+          "speak": "Please.",
+          "icon": 8195,
+          "search": "please"
+        },
+        {
+          "label": "Sorry",
+          "speak": "I'm sorry.",
+          "icon": 11625,
+          "search": "sorry"
+        },
+        {
+          "label": "How are you?",
+          "speak": "How are you?",
+          "icon": 6610,
+          "search": "how are you"
+        },
+        {
+          "label": "I'm fine",
+          "speak": "I'm fine, thanks.",
+          "icon": 5397,
+          "search": "fine"
+        },
+        {
+          "label": "Wait, please",
+          "speak": "Please wait, I'm still talking.",
+          "icon": 36914,
+          "search": "wait"
+        },
+        {
+          "label": "Say it again",
+          "speak": "Can you say that again?",
+          "icon": 37162,
+          "search": "repeat"
+        },
+        {
+          "label": "I don't understand",
+          "speak": "I don't understand.",
+          "icon": 11315,
+          "search": "not understand"
+        },
+        {
+          "label": "I can't find the word",
+          "speak": "I can't find the word.",
+          "icon": 38796,
+          "search": "think"
+        },
+        {
+          "label": "I love you",
+          "speak": "I love you.",
+          "icon": 37721,
+          "search": "love"
+        },
+        {
+          "label": "Good morning",
+          "speak": "Good morning!",
+          "icon": 6944,
+          "search": "good morning"
+        },
+        {
+          "label": "Good night",
+          "speak": "Good night!",
+          "icon": 6942,
+          "search": "good night"
+        },
+        {
+          "label": "See you soon",
+          "speak": "See you soon!",
+          "icon": 6028,
+          "search": "see you later"
+        }
+      ]
+    },
+    {
+      "id": "comments",
+      "label": "Comments",
+      "icon": 6517,
+      "search": "speak",
+      "color": "blue",
+      "phrase": true,
+      "tiles": [
+        {
+          "label": "I like it",
+          "speak": "I like it.",
+          "icon": 37826,
+          "search": "like"
+        },
+        {
+          "label": "I don't like it",
+          "speak": "I don't like it.",
+          "icon": 37825,
+          "search": "dislike"
+        },
+        {
+          "label": "That's funny",
+          "speak": "That's funny!",
+          "icon": 13354,
+          "search": "laugh"
+        },
+        {
+          "label": "Great!",
+          "speak": "That's great!",
+          "icon": 11599,
+          "search": "great"
+        },
+        {
+          "label": "Yuck",
+          "speak": "Yuck!",
+          "icon": 7179,
+          "search": "disgusting"
+        },
+        {
+          "label": "Wow",
+          "speak": "Wow!",
+          "icon": 35529,
+          "search": "surprised"
+        },
+        {
+          "label": "I agree",
+          "speak": "I agree.",
+          "icon": 37861,
+          "search": "agree"
+        },
+        {
+          "label": "I don't agree",
+          "speak": "I don't agree.",
+          "icon": 16000,
+          "search": "disagree"
+        },
+        {
+          "label": "Me too",
+          "speak": "Me too.",
+          "icon": 4667,
+          "search": "me too"
+        },
+        {
+          "label": "Oops",
+          "speak": "Oops!",
+          "icon": 39248,
+          "search": "error"
+        }
+      ]
+    },
+    {
+      "id": "care",
+      "label": "Care & Hygiene",
+      "icon": 23406,
+      "search": "hygiene",
+      "color": "green",
+      "tiles": [
+        {
+          "label": "wash",
+          "speak": "wash",
+          "icon": 34826,
+          "search": "wash"
+        },
+        {
+          "label": "shower",
+          "icon": 26803
+        },
+        {
+          "label": "bath",
+          "icon": 2272
+        },
+        {
+          "label": "brush teeth",
+          "speak": "brush my teeth",
+          "icon": 2326,
+          "search": "brush teeth"
+        },
+        {
+          "label": "comb hair",
+          "speak": "comb my hair",
+          "icon": 26947,
+          "search": "comb"
+        },
+        {
+          "label": "shave",
+          "icon": 5361
+        },
+        {
+          "label": "toilet",
+          "icon": 5921
+        },
+        {
+          "label": "clean clothes",
+          "speak": "clean clothes",
+          "icon": 2280,
+          "search": "clean clothes"
+        },
+        {
+          "label": "cream",
+          "icon": 3376
+        },
+        {
+          "label": "tissue",
+          "icon": 8647
+        },
+        {
+          "label": "nails",
+          "speak": "cut my nails",
+          "icon": 2706,
+          "search": "nails"
+        },
+        {
+          "label": "glasses",
+          "speak": "clean my glasses",
+          "icon": 3329,
+          "search": "glasses"
+        }
+      ]
+    },
+    {
+      "id": "clothing",
+      "label": "Clothing",
+      "icon": 7233,
+      "search": "clothes",
+      "color": "orange",
+      "tiles": [
+        {
+          "label": "shirt",
+          "speak": "shirt",
+          "icon": 2309,
+          "search": "t-shirt"
+        },
+        {
+          "label": "trousers",
+          "icon": 2565
+        },
+        {
+          "label": "dress",
+          "icon": 6627
+        },
+        {
+          "label": "sweater",
+          "icon": 2436
+        },
+        {
+          "label": "jacket",
+          "icon": 4872
+        },
+        {
+          "label": "socks",
+          "icon": 2298
+        },
+        {
+          "label": "shoes",
+          "icon": 2622
+        },
+        {
+          "label": "slippers",
+          "icon": 2620
+        },
+        {
+          "label": "pajamas",
+          "icon": 2522
+        },
+        {
+          "label": "hat",
+          "icon": 2572
+        },
+        {
+          "label": "coat",
+          "icon": 2242
+        },
+        {
+          "label": "dressed",
+          "speak": "get dressed",
+          "icon": 34737,
+          "search": "get dressed"
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "label": "Time",
+      "icon": 22631,
+      "search": "time",
+      "color": "blue",
+      "tiles": [
+        {
+          "label": "now",
+          "icon": 32747
+        },
+        {
+          "label": "later",
+          "icon": 32749
+        },
+        {
+          "label": "today",
+          "icon": 7131
+        },
+        {
+          "label": "tomorrow",
+          "icon": 38278
+        },
+        {
+          "label": "yesterday",
+          "icon": 38279
+        },
+        {
+          "label": "morning",
+          "icon": 25704
+        },
+        {
+          "label": "afternoon",
+          "icon": 7268
+        },
+        {
+          "label": "evening",
+          "icon": 38567
+        },
+        {
+          "label": "night",
+          "icon": 26997
+        },
+        {
+          "label": "soon",
+          "icon": 22633
+        },
+        {
+          "label": "wait",
+          "icon": 36914
+        },
+        {
+          "label": "again",
+          "icon": 37163
+        },
+        {
+          "label": "before",
+          "icon": 32745
+        },
+        {
+          "label": "after",
+          "icon": 13080
+        },
+        {
+          "label": "always",
+          "icon": 17322
+        },
+        {
+          "label": "never",
+          "icon": 5527
+        }
+      ]
+    }
+  ]
+}
