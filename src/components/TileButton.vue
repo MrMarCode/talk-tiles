@@ -1,0 +1,135 @@
+<script setup lang="ts">
+import { computed } from 'vue';
+import { getIconSrc } from '../lib/icons';
+import type { CategoryColor, TileIcon } from '../lib/types';
+
+const props = defineProps<{
+   label: string;
+   icon: TileIcon | null;
+   color?: CategoryColor;
+   /** Category tiles get a full colored fill; word tiles a colored border. */
+   variant?: 'word' | 'category';
+   ariaLabel?: string;
+}>();
+
+const emit = defineEmits<{ press: [] }>();
+
+const src = computed(() => getIconSrc(props.icon));
+const colorClass = computed(() => `c-${props.color ?? 'gray'}`);
+</script>
+
+<template>
+   <button
+      type="button"
+      class="tile"
+      :class="[colorClass, `v-${variant ?? 'word'}`, { 'no-icon': !src }]"
+      :aria-label="ariaLabel ?? label"
+      @click="emit('press')"
+   >
+      <span class="inner">
+         <img v-if="src" class="tile-icon" :src="src" alt="" draggable="false" />
+         <span class="tile-label">{{ label }}</span>
+      </span>
+   </button>
+</template>
+
+<style scoped>
+.tile {
+   container-type: size;
+   width: 100%;
+   height: 100%;
+   min-width: var(--tile-min);
+   min-height: var(--tile-min);
+   padding: calc(var(--gap) * 0.5);
+   border: 4px solid var(--cat);
+   border-radius: var(--radius);
+   background: var(--surface);
+   overflow: hidden;
+   transition: transform 60ms ease-out, filter 60ms ease-out;
+}
+
+.tile:active {
+   transform: scale(0.94);
+   filter: brightness(0.82);
+}
+
+/* The button is the size container; a container cannot query itself, so layout lives here. */
+.inner {
+   width: 100%;
+   height: 100%;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   justify-content: center;
+   gap: 2%;
+}
+
+.v-category {
+   background: var(--cat-bg);
+   border-width: 6px;
+}
+
+.tile-icon {
+   flex: 1 1 auto;
+   min-height: 0;
+   width: 100%;
+   object-fit: contain;
+   pointer-events: none;
+}
+
+:root[data-theme="contrast"] .tile-icon {
+   background: #ffffff;
+   border-radius: calc(var(--radius) * 0.6);
+}
+
+.tile-label {
+   flex: 0 0 auto;
+   max-width: 100%;
+   /* Shrinks with small tiles (many rows) so long words still fit. */
+   font-size: min(var(--label), 21cqh, 18cqw);
+   font-weight: 700;
+   line-height: 1.1;
+   text-align: center;
+   overflow: hidden;
+   text-overflow: ellipsis;
+   display: -webkit-box;
+   -webkit-line-clamp: 2;
+   -webkit-box-orient: vertical;
+   overflow-wrap: anywhere;
+}
+
+/* Wide, short tiles (landscape, many columns): picture left, word right, both bigger. */
+@container (min-aspect-ratio: 2 / 1) {
+   .inner {
+      flex-direction: row;
+      gap: 6%;
+   }
+
+   .tile-icon {
+      width: auto;
+      height: 100%;
+      flex: 0 0 auto;
+      max-width: 40%;
+   }
+
+   .tile-label {
+      flex: 0 1 auto;
+      min-width: 0;
+      font-size: min(calc(var(--label) * 1.2), 34cqh, 10cqw);
+      text-align: left;
+   }
+}
+
+.no-icon .tile-label {
+   font-size: min(calc(var(--label) * 1.6), 24cqh, 16cqw);
+}
+
+.c-yellow { --cat: var(--cat-yellow); --cat-bg: var(--cat-yellow-bg); }
+.c-green { --cat: var(--cat-green); --cat-bg: var(--cat-green-bg); }
+.c-blue { --cat: var(--cat-blue); --cat-bg: var(--cat-blue-bg); }
+.c-orange { --cat: var(--cat-orange); --cat-bg: var(--cat-orange-bg); }
+.c-pink { --cat: var(--cat-pink); --cat-bg: var(--cat-pink-bg); }
+.c-purple { --cat: var(--cat-purple); --cat-bg: var(--cat-purple-bg); }
+.c-red { --cat: var(--cat-red); --cat-bg: var(--cat-red-bg); }
+.c-gray { --cat: var(--cat-gray); --cat-bg: var(--cat-gray-bg); }
+</style>

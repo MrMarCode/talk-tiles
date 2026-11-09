@@ -1,0 +1,14 @@
+{
+   "name": "Talk Tiles",
+   "short_name": "Talk Tiles",
+   "start_url": "./",
+   "scope": "./",
+   "display": "fullscreen",
+   "background_color": "#f4f1ea",
+   "theme_color": "#1f3a5f",
+   "icons": [
+      { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+      { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+      { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+   ]
+}
