@@ -193,7 +193,6 @@
         },
         {
           "label": "stop",
-          "speak": "stop",
           "icon": 7196,
           "search": "stop"
         },
@@ -259,7 +258,6 @@
         },
         {
           "label": "okay",
-          "speak": "okay",
           "icon": 5397,
           "search": "ok"
         },
@@ -281,7 +279,6 @@
         },
         {
           "label": "in pain",
-          "speak": "in pain",
           "icon": 2367,
           "search": "pain"
         },
@@ -427,7 +424,6 @@
         },
         {
           "label": "here",
-          "speak": "here",
           "icon": 6612,
           "search": "point"
         },
@@ -461,7 +457,6 @@
         },
         {
           "label": "tummy",
-          "speak": "tummy",
           "icon": 2786,
           "search": "belly"
         },
@@ -487,7 +482,6 @@
         },
         {
           "label": "itchy",
-          "speak": "itchy",
           "icon": 11356,
           "search": "itch"
         },
@@ -520,7 +514,6 @@
       "tiles": [
         {
           "label": "me",
-          "speak": "me",
           "icon": 6632,
           "search": "I"
         },
@@ -554,7 +547,6 @@
         },
         {
           "label": "carer",
-          "speak": "carer",
           "icon": 2476,
           "search": "caregiver"
         },
@@ -584,13 +576,11 @@
         },
         {
           "label": "grandma",
-          "speak": "grandma",
           "icon": 23710,
           "search": "grandmother"
         },
         {
           "label": "grandpa",
-          "speak": "grandpa",
           "icon": 23718,
           "search": "grandfather"
         },
@@ -684,7 +674,6 @@
       "tiles": [
         {
           "label": "watch TV",
-          "speak": "watch TV",
           "icon": 25498,
           "search": "television"
         },
@@ -714,31 +703,26 @@
         },
         {
           "label": "call",
-          "speak": "call",
           "icon": 26479,
           "search": "telephone"
         },
         {
           "label": "video call",
-          "speak": "video call",
           "icon": 8537,
           "search": "video call"
         },
         {
           "label": "go out",
-          "speak": "go out",
           "icon": 2806,
           "search": "go out"
         },
         {
           "label": "sit up",
-          "speak": "sit up",
           "icon": 6611,
           "search": "sit"
         },
         {
           "label": "lie down",
-          "speak": "lie down",
           "icon": 6027,
           "search": "lie down"
         },
@@ -752,7 +736,6 @@
         },
         {
           "label": "garden",
-          "speak": "garden",
           "icon": 37209,
           "search": "gardening"
         },
@@ -807,37 +790,31 @@
         },
         {
           "label": "?",
-          "speak": "?",
           "icon": 9847,
           "search": "question"
         },
         {
           "label": "What time is it?",
-          "speak": "What time is it?",
           "icon": 5561,
           "search": "clock"
         },
         {
           "label": "Who is coming?",
-          "speak": "Who is coming?",
           "icon": 27126,
           "search": "visit"
         },
         {
           "label": "Can you help me?",
-          "speak": "Can you help me?",
           "icon": 32648,
           "search": "help"
         },
         {
           "label": "Where are we going?",
-          "speak": "Where are we going?",
           "icon": 8142,
           "search": "go"
         },
         {
           "label": "What's for dinner?",
-          "speak": "What's for dinner?",
           "icon": 4592,
           "search": "dinner"
         }
@@ -883,7 +860,6 @@
         },
         {
           "label": "How are you?",
-          "speak": "How are you?",
           "icon": 6610,
           "search": "how are you"
         },
@@ -1022,7 +998,6 @@
       "tiles": [
         {
           "label": "wash",
-          "speak": "wash",
           "icon": 34826,
           "search": "wash"
         },
@@ -1056,7 +1031,6 @@
         },
         {
           "label": "clean clothes",
-          "speak": "clean clothes",
           "icon": 2280,
           "search": "clean clothes"
         },
@@ -1091,7 +1065,6 @@
       "tiles": [
         {
           "label": "shirt",
-          "speak": "shirt",
           "icon": 2309,
           "search": "t-shirt"
         },
