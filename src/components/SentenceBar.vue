@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { SentenceItem } from '../lib/sentence';
 
-defineProps<{ items: SentenceItem[]; canSpeak: boolean }>();
+defineProps<{ items: SentenceItem[]; canSpeak: boolean; canDelete: boolean }>();
 const emit = defineEmits<{ speak: []; deleteLast: []; clear: [] }>();
 </script>
 
@@ -18,7 +18,7 @@ const emit = defineEmits<{ speak: []; deleteLast: []; clear: [] }>();
          <button type="button" class="big-btn primary speak" :disabled="!items.length || !canSpeak" @click="emit('speak')">
             <span aria-hidden="true">🔊</span> Speak
          </button>
-         <button type="button" class="big-btn" :disabled="!items.length" aria-label="Delete last word" @click="emit('deleteLast')">
+         <button type="button" class="big-btn" :disabled="!canDelete" aria-label="Delete" @click="emit('deleteLast')">
             <span aria-hidden="true">⌫</span> Delete
          </button>
          <button type="button" class="big-btn danger" :disabled="!items.length" aria-label="Clear sentence" @click="emit('clear')">

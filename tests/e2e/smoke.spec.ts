@@ -91,7 +91,7 @@ test('Speak shows 2 similar and 2 contrast alternatives, and a pick replaces the
    await expect(alternatives.getByRole('button')).toHaveCount(4);
 
    // Any other tap leaves the alternatives.
-   await tap(page, page.getByRole('button', { name: 'Delete last word' }));
+   await tap(page, page.getByRole('button', { name: 'Delete', exact: true }));
    await expect(page.getByTestId('guesses')).toBeVisible();
 
    await tap(page, page.getByRole('button', { name: 'Clear sentence' }));
@@ -110,12 +110,29 @@ test('Spell completes a word from word memory', async ({ page }, testInfo) => {
    await page.goto('./');
 
    await tap(page, concepts.getByRole('button', { name: 'Spell a word' }));
-   for (const letter of ['Z', 'I', 'B']) {
+   for (const letter of ['Z', 'I', 'X']) {
       await tap(page, concepts.getByRole('button', { name: letter, exact: true }));
    }
+   // The bar's one Delete button erases a typed letter before it erases a word.
+   await tap(page, page.getByRole('button', { name: 'Delete', exact: true }));
+   await expect(page.getByText('Spelling: ZI')).toBeVisible();
+   await tap(page, concepts.getByRole('button', { name: 'B', exact: true }));
    await tap(page, guesses.getByRole('button', { name: 'Add zib', exact: true }));
    await expect(sentence).toHaveText(/^\s*zib\s*$/u);
-   await tap(page, page.getByRole('button', { name: 'Clear sentence' }));
+
+   // With a word in the bar and letters typed, Delete erases the letters first.
+   const erase = page.getByRole('button', { name: 'Delete', exact: true });
+   for (const letter of ['Q', 'U']) {
+      await tap(page, concepts.getByRole('button', { name: letter, exact: true }));
+   }
+   await tap(page, erase);
+   await expect(page.getByText('Spelling: Q')).toBeVisible();
+   await expect(sentence).toHaveText(/^\s*zib\s*$/u);
+   await tap(page, erase);
+   await expect(page.getByText('Spelling: …')).toBeVisible();
+   await expect(sentence).toHaveText(/^\s*zib\s*$/u);
+   await tap(page, erase);
+   await expect(sentence).not.toHaveText(/zib/u);
 
    for (const letter of ['Z', 'I']) {
       await tap(page, concepts.getByRole('button', { name: letter, exact: true }));

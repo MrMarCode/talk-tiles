@@ -127,7 +127,17 @@ function pickAlternative(text: string): void {
 }
 
 const speakSentence = guarded(() => sayAndRemember(sentenceText.value));
-const deleteLast = guarded(() => setSentence(removeLastWord(sentence.value)));
+/** Letters typed in Spell; while there are any, Delete erases a letter, not a word. */
+const letters = ref('');
+
+const deleteLast = guarded(() => {
+   if (letters.value) {
+      spoken.value = null;
+      letters.value = letters.value.slice(0, -1);
+      return;
+   }
+   setSentence(removeLastWord(sentence.value));
+});
 const clearSentence = guarded(() => setSentence([]));
 
 /** Clears the sentences and the remembered words: both feed the guesses. */
@@ -160,6 +170,7 @@ function restoreBackup(backup: Backup): void {
       <SentenceBar
          :items="sentence"
          :can-speak="isSpeechSupported"
+         :can-delete="(sentence.length > 0) || (letters !== '')"
          @speak="speakSentence"
          @delete-last="deleteLast"
          @clear="clearSentence"
@@ -177,6 +188,7 @@ function restoreBackup(backup: Backup): void {
             :settings="settings"
             :ai-settings="aiSettings"
             :has-key="hasKey"
+            v-model:letters="letters"
             :spoken="spoken"
             @add="addTiles"
             @set="setText"

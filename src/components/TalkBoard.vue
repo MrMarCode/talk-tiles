@@ -40,7 +40,8 @@ const emit = defineEmits<{
 /** `concepts` lists the concepts; a concept id shows its tiles; `spell` shows the keyboard. */
 const view = ref<string>(HOME);
 const page = ref(0);
-const letters = ref('');
+/** Typed letters live in App, so the bar's one Delete button can erase them too. */
+const letters = defineModel<string>('letters', { default: '' });
 const aiWords = ref<string[]>([]);
 const aiFollowUps = ref<FollowUps | null>(null);
 /** True while AI help is on the way: a spinner shows, so no tile changes after it shows. */
@@ -138,10 +139,7 @@ function toTileItem(tile: ConceptTile, index: number, concept: Concept): GridIte
 const lowerItems = computed<GridItem[]>(() => {
    const concept = openConcept.value;
    if (isSpell.value) {
-      return [
-         ...SPELL_KEYS.map((key): GridItem => ({ key: `key:${key}`, label: key.toUpperCase(), icon: null, color: 'gray', variant: 'word' })),
-         { key: 'nav:erase', label: '⌫', icon: null, color: 'gray', variant: 'word', ariaLabel: 'Erase letter' },
-      ];
+      return SPELL_KEYS.map((key): GridItem => ({ key: `key:${key}`, label: key.toUpperCase(), icon: null, color: 'gray', variant: 'word' }));
    }
    if (concept) {
       return concept.tiles.map((tile, index) => toTileItem(tile, index, concept));
@@ -241,9 +239,6 @@ function onLowerPress(key: string): void {
       case 'key': {
          letters.value += value;
          break;
-      }
-      default: {
-         letters.value = letters.value.slice(0, -1);
       }
    }
 }
@@ -354,6 +349,7 @@ onBeforeUnmount(stopAi);
             </div>
             <BoardGrid v-else :items="topItems" :cols="isAlternatives ? 4 : 5" :rows="1" @press="onTopPress" />
          </div>
+         <hr class="divider" />
       </template>
       <div class="lower" data-testid="concepts">
          <BoardGrid :items="pageItems" :cols="grid.cols" :rows="grid.rows" @press="onLowerPress" />
@@ -396,6 +392,14 @@ onBeforeUnmount(stopAi);
    display: flex;
    flex-direction: column;
    gap: calc(var(--gap) * 0.5);
+}
+
+.divider {
+   flex: 0 0 auto;
+   width: 100%;
+   margin: calc(var(--gap) * 0.25) 0;
+   border: 0;
+   border-top: 3px solid var(--border);
 }
 
 .label {
