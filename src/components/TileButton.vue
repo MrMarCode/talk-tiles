@@ -7,25 +7,33 @@ const props = defineProps<{
    label: string;
    icon: TileIcon | null;
    color?: CategoryColor;
-   /** Category tiles get a full colored fill; word tiles a colored border. */
-   variant?: 'word' | 'category';
+   /**
+    * Category tiles get a full colored fill; word tiles a colored border; nav
+    * tiles (More, Groups) a dashed gray look, so they never read as a word to pick.
+    */
+   variant?: 'word' | 'category' | 'nav';
    ariaLabel?: string;
+   /** Small word in the top corner, e.g. "more detail" on a Sentences tile. */
+   tag?: string;
 }>();
 
 const emit = defineEmits<{ press: [] }>();
 
 const src = computed(() => getIconSrc(props.icon));
 const colorClass = computed(() => `c-${props.color ?? 'gray'}`);
+/** A 1-2 character label, such as a keyboard letter, can fill the tile. */
+const isShort = computed(() => Array.from(props.label.trim()).length <= 2);
 </script>
 
 <template>
    <button
       type="button"
       class="tile"
-      :class="[colorClass, `v-${variant ?? 'word'}`, { 'no-icon': !src }]"
+      :class="[colorClass, `v-${variant ?? 'word'}`, { 'no-icon': !src, short: !src && isShort }]"
       :aria-label="ariaLabel ?? label"
       @click="emit('press')"
    >
+      <span v-if="tag" class="tile-tag" aria-hidden="true">{{ tag }}</span>
       <span class="inner">
          <img v-if="src" class="tile-icon" :src="src" alt="" draggable="false" />
          <span class="tile-label">{{ label }}</span>
@@ -35,6 +43,7 @@ const colorClass = computed(() => `c-${props.color ?? 'gray'}`);
 
 <style scoped>
 .tile {
+   position: relative;
    container-type: size;
    width: 100%;
    height: 100%;
@@ -65,9 +74,25 @@ const colorClass = computed(() => `c-${props.color ?? 'gray'}`);
    gap: 2%;
 }
 
+.v-nav {
+   border-style: dashed;
+   border-color: var(--muted);
+   background: var(--bg);
+   color: var(--muted);
+}
+
 .v-category {
    background: var(--cat-bg);
    border-width: 6px;
+}
+
+.tile-tag {
+   position: absolute;
+   top: 4%;
+   right: 4%;
+   font-size: calc(var(--label) * 0.65);
+   font-weight: 700;
+   color: var(--muted);
 }
 
 .tile-icon {
@@ -122,7 +147,11 @@ const colorClass = computed(() => `c-${props.color ?? 'gray'}`);
 }
 
 .no-icon .tile-label {
-   font-size: min(calc(var(--label) * 1.6), 24cqh, 16cqw);
+   font-size: min(calc(var(--label) * 1.6), 40cqh, 16cqw);
+}
+
+.short .tile-label {
+   font-size: min(calc(var(--label) * 2.4), 60cqh, 70cqw);
 }
 
 .c-yellow { --cat: var(--cat-yellow); --cat-bg: var(--cat-yellow-bg); }

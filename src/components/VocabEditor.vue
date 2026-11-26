@@ -3,17 +3,17 @@ import { computed, ref } from 'vue';
 import IconPicker from './IconPicker.vue';
 import { createId } from '../lib/config';
 import { getIconSrc } from '../lib/icons';
-import { CATEGORY_COLORS, type Category, type Config, type Tile, type TileIcon } from '../lib/types';
+import { CATEGORY_COLORS, type Category, type ContentPackage, type Tile, type TileIcon } from '../lib/types';
 
-const config = defineModel<Config>('config', { required: true });
+const content = defineModel<ContentPackage>('content', { required: true });
 
 const CORE = '__core__';
-const selectedId = ref<string>(config.value.categories[0]?.id ?? CORE);
+const selectedId = ref<string>(content.value.categories[0]?.id ?? CORE);
 /** Whose icon the picker edits: the topic itself, or one of its tiles. */
 const pickerTarget = ref<{ owner: Category | null; tile: Tile | null; term: string } | null>(null);
 
-const category = computed(() => config.value.categories.find((cat) => cat.id === selectedId.value) ?? null);
-const tiles = computed<Tile[]>(() => (selectedId.value === CORE ? config.value.core : (category.value?.tiles ?? [])));
+const category = computed(() => content.value.categories.find((cat) => cat.id === selectedId.value) ?? null);
+const tiles = computed<Tile[]>(() => (selectedId.value === CORE ? content.value.core : (category.value?.tiles ?? [])));
 
 /** Swaps an item with its neighbour; does nothing at either end. */
 function move<T>(list: T[], index: number, delta: number): void {
@@ -26,7 +26,7 @@ function move<T>(list: T[], index: number, delta: number): void {
 
 function addTopic(): void {
    const topic: Category = { id: createId('topic'), label: 'New topic', icon: null, color: 'gray', tiles: [] };
-   config.value.categories.push(topic);
+   content.value.categories.push(topic);
    selectedId.value = topic.id;
 }
 
@@ -35,13 +35,13 @@ function deleteTopic(): void {
    if (!current || !window.confirm(`Delete the topic "${current.label}" and its ${current.tiles.length} words?`)) {
       return;
    }
-   const list = config.value.categories;
+   const list = content.value.categories;
    list.splice(list.indexOf(current), 1);
    selectedId.value = list[0]?.id ?? CORE;
 }
 
 function moveTopic(delta: number): void {
-   const list = config.value.categories;
+   const list = content.value.categories;
    if (category.value) {
       move(list, list.indexOf(category.value), delta);
    }
@@ -98,7 +98,7 @@ function onPick(icon: TileIcon | null): void {
             Core row
          </button>
          <button
-            v-for="cat in config.categories"
+            v-for="cat in content.categories"
             :key="cat.id"
             type="button"
             role="tab"

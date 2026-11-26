@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { getIconSrc } from '../lib/icons';
 import type { SentenceItem } from '../lib/sentence';
 
 defineProps<{ items: SentenceItem[]; canSpeak: boolean }>();
@@ -11,8 +10,8 @@ const emit = defineEmits<{ speak: []; showBig: []; deleteLast: []; clear: [] }>(
       <div class="sentence" role="status" aria-live="polite" aria-label="Sentence" data-testid="sentence">
          <span v-if="!items.length" class="placeholder">Tap pictures to build a sentence</span>
          <span v-for="item in items" :key="item.key" class="word">
-            <img v-if="getIconSrc(item.icon)" :src="getIconSrc(item.icon)!" alt="" class="word-icon" />
-            {{ item.speak }}
+            <!-- The space keeps words apart in the text a screen reader reads; the flex gap does the visual spacing. -->
+            {{ `${item.speak} ` }}
          </span>
       </div>
       <div class="actions">
@@ -80,16 +79,6 @@ const emit = defineEmits<{ speak: []; showBig: []; deleteLast: []; clear: [] }>(
    white-space: nowrap;
 }
 
-.word-icon {
-   height: 1.15em;
-   width: 1.15em;
-   object-fit: contain;
-}
-
-:root[data-theme="contrast"] .word-icon {
-   background: #ffffff;
-   border-radius: 4px;
-}
 
 .actions {
    flex: 0 0 auto;

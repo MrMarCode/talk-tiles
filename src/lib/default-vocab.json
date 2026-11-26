@@ -728,7 +728,7 @@
         },
         {
           "label": "pray",
-          "icon": 24368
+          "icon": "pray"
         },
         {
           "label": "cook",

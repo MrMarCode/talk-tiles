@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Suggestions } from '../lib/predictor';
 
-defineProps<{ suggestions: Suggestions; source: 'ai' | 'local' }>();
+defineProps<{ suggestions: Suggestions; source: 'ai' | 'local'; loading?: boolean }>();
 const emit = defineEmits<{ pickSentence: [text: string]; pickWord: [word: string] }>();
 </script>
 
@@ -10,25 +10,30 @@ const emit = defineEmits<{ pickSentence: [text: string]; pickWord: [word: string
       <span class="source" :title="source === 'ai' ? 'AI suggestions' : 'From recent sentences'" aria-hidden="true">
          {{ source === 'ai' ? '✨' : '💡' }}
       </span>
-      <button
-         v-for="text in suggestions.sentences"
-         :key="`s-${text}`"
-         type="button"
-         class="chip sentence"
-         @click="emit('pickSentence', text)"
-      >
-         {{ text }}
-      </button>
-      <button
-         v-for="word in suggestions.words"
-         :key="`w-${word}`"
-         type="button"
-         class="chip word"
-         :aria-label="`Add ${word}`"
-         @click="emit('pickWord', word)"
-      >
-         + {{ word }}
-      </button>
+      <span v-if="loading" class="loading" role="status">
+         <span class="spinner" aria-hidden="true"></span> Finding suggestions…
+      </span>
+      <template v-else>
+         <button
+            v-for="text in suggestions.sentences"
+            :key="`s-${text}`"
+            type="button"
+            class="chip sentence"
+            @click="emit('pickSentence', text)"
+         >
+            {{ text }}
+         </button>
+         <button
+            v-for="word in suggestions.words"
+            :key="`w-${word}`"
+            type="button"
+            class="chip word"
+            :aria-label="`Add ${word}`"
+            @click="emit('pickWord', word)"
+         >
+            + {{ word }}
+         </button>
+      </template>
    </section>
 </template>
 
@@ -71,6 +76,30 @@ const emit = defineEmits<{ pickSentence: [text: string]; pickWord: [word: string
 .chip:active {
    transform: scale(0.95);
    filter: brightness(0.85);
+}
+
+.loading {
+   display: flex;
+   align-items: center;
+   gap: 0.5em;
+   font-size: var(--label);
+   font-weight: 700;
+   color: var(--muted);
+}
+
+.spinner {
+   width: 1.2em;
+   height: 1.2em;
+   border: 0.2em solid var(--border);
+   border-top-color: var(--accent);
+   border-radius: 50%;
+   animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+   to {
+      transform: rotate(360deg);
+   }
 }
 
 .sentence {

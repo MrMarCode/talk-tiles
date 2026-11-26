@@ -1,0 +1,497 @@
+{
+   "starters": [
+      {
+         "id": "recent",
+         "label": "Said before",
+         "icon": 22631,
+         "sentences": []
+      },
+      {
+         "id": "need",
+         "label": "Need",
+         "icon": 32648,
+         "sentences": [
+            "I need water",
+            "I need help",
+            "I need the bathroom",
+            "I need to rest",
+            "I need the doctor",
+            "I need my medicine",
+            "I need a blanket"
+         ]
+      },
+      {
+         "id": "feel",
+         "label": "Feel",
+         "icon": 12359,
+         "sentences": [
+            "I am tired",
+            "I am in pain",
+            "I am happy",
+            "I am sad",
+            "I feel better",
+            "I am lonely"
+         ]
+      },
+      {
+         "id": "want",
+         "label": "Want",
+         "icon": 5441,
+         "sentences": [
+            "I want to go outside",
+            "I want to watch TV",
+            "I want to listen to music",
+            "I want to see my family",
+            "I want to sleep"
+         ]
+      },
+      {
+         "id": "ask",
+         "label": "Ask",
+         "icon": 9847,
+         "sentences": [
+            "How are you?",
+            "What did you do today?",
+            "When are you coming back?"
+         ]
+      },
+      {
+         "id": "family-friends",
+         "label": "Family & friends",
+         "icon": 7116,
+         "sentences": [
+            "I love you",
+            "I miss you",
+            "Please call my family",
+            "Thank you for your help",
+            "I want to see my friends"
+         ]
+      },
+      {
+         "id": "music-fun",
+         "label": "Music & fun",
+         "icon": 24791,
+         "sentences": [
+            "Please play some music",
+            "Let's do a puzzle",
+            "Let's watch a movie",
+            "Let's look at photos"
+         ]
+      },
+      {
+         "id": "yes-no",
+         "label": "Yes / No",
+         "icon": 5584,
+         "sentences": [
+            "Yes",
+            "No",
+            "Maybe",
+            "I don't know",
+            "Wait, please"
+         ]
+      }
+   ],
+   "followUps": {
+      "I need water": {
+         "detail": [
+            "I need cold water",
+            "I need water with a straw",
+            "I need a little water now"
+         ],
+         "change": [
+            "I need juice",
+            "I need coffee",
+            "I am thirsty",
+            "Can I have a drink, please?"
+         ]
+      },
+      "I need help": {
+         "detail": [
+            "I need help getting up",
+            "I need help with my glasses",
+            "I need help to eat",
+            "I need help to sit up"
+         ],
+         "change": [
+            "Please help me now",
+            "I need food",
+            "I need my medicine",
+            "Can you help me, please?"
+         ]
+      },
+      "I need help getting up": {
+         "detail": [
+            "Help me get up slowly",
+            "Help me get to the chair",
+            "Help me get up from bed"
+         ],
+         "change": [
+            "I need help to lie down",
+            "I need help to turn over",
+            "I want to stay in bed"
+         ]
+      },
+      "I need help with my glasses": {
+         "detail": [
+            "Please clean my glasses",
+            "Please put my glasses on",
+            "Please take my glasses off"
+         ],
+         "change": [
+            "I need my phone",
+            "I need help to read"
+         ]
+      },
+      "I need the bathroom": {
+         "detail": [
+            "I need the bathroom now",
+            "I need help in the bathroom",
+            "I need to wash my hands"
+         ],
+         "change": [
+            "I need a shower",
+            "I need to change my clothes",
+            "I need to brush my teeth"
+         ]
+      },
+      "I need to rest": {
+         "detail": [
+            "I need to rest for a while",
+            "I need to lie down",
+            "Please close the curtains"
+         ],
+         "change": [
+            "I am tired",
+            "I want to sleep",
+            "Please let me be quiet now"
+         ]
+      },
+      "I need the doctor": {
+         "detail": [
+            "Please call the doctor",
+            "I need the doctor today",
+            "I need the nurse"
+         ],
+         "change": [
+            "I am in pain",
+            "I need my medicine",
+            "I do not feel well"
+         ]
+      },
+      "I need my medicine": {
+         "detail": [
+            "I need my pain medicine",
+            "Is it time for my medicine?",
+            "I need my medicine with water"
+         ],
+         "change": [
+            "I need the doctor",
+            "I already took my medicine",
+            "I need help"
+         ]
+      },
+      "I need a blanket": {
+         "detail": [
+            "I need a warm blanket",
+            "Please take the blanket off",
+            "I need a pillow"
+         ],
+         "change": [
+            "I am cold",
+            "I am hot",
+            "Please open the window"
+         ]
+      },
+      "I am tired": {
+         "detail": [
+            "I am very tired",
+            "I am tired, but happy",
+            "I am too tired to talk"
+         ],
+         "change": [
+            "I need to rest",
+            "I want to sleep",
+            "I feel better now"
+         ]
+      },
+      "I am in pain": {
+         "detail": [
+            "My back hurts",
+            "My head hurts",
+            "My arm hurts",
+            "My legs hurt"
+         ],
+         "change": [
+            "I need my medicine",
+            "I need the doctor",
+            "The pain is better now"
+         ]
+      },
+      "My back hurts": {
+         "detail": [
+            "My back hurts a lot",
+            "My back hurts a little",
+            "Please move my pillow"
+         ],
+         "change": [
+            "My neck hurts",
+            "My head hurts",
+            "I need my medicine"
+         ]
+      },
+      "I am happy": {
+         "detail": [
+            "I am happy to see you",
+            "I am happy today",
+            "That makes me happy"
+         ],
+         "change": [
+            "I am sad",
+            "Thank you so much",
+            "I love you"
+         ]
+      },
+      "I am sad": {
+         "detail": [
+            "I am sad today",
+            "Please stay with me",
+            "I want to talk"
+         ],
+         "change": [
+            "I am lonely",
+            "I am happy"
+         ]
+      },
+      "I feel better": {
+         "detail": [
+            "I feel much better today",
+            "I feel a little better",
+            "The pain is better now"
+         ],
+         "change": [
+            "I am tired",
+            "I am happy",
+            "Thank you for your help"
+         ]
+      },
+      "I am lonely": {
+         "detail": [
+            "Please stay with me",
+            "Please call my family",
+            "Please visit me more"
+         ],
+         "change": [
+            "I am sad",
+            "I want to see my family",
+            "Can you sit with me?"
+         ]
+      },
+      "I want to go outside": {
+         "detail": [
+            "I want to sit in the garden",
+            "I want to go for a walk",
+            "I want some fresh air"
+         ],
+         "change": [
+            "Please open the window",
+            "I want to stay inside",
+            "Is it cold outside?"
+         ]
+      },
+      "I want to watch TV": {
+         "detail": [
+            "I want to watch the news",
+            "Please turn it up"
+         ],
+         "change": [
+            "Please turn off the TV",
+            "I want to listen to music",
+            "Let's watch a movie"
+         ]
+      },
+      "I want to listen to music": {
+         "detail": [
+            "Please play quiet music",
+            "Please turn it down"
+         ],
+         "change": [
+            "I want to watch TV",
+            "I want silence now",
+            "Let's sing together"
+         ]
+      },
+      "I want to see my family": {
+         "detail": [
+            "When is my family coming?",
+            "Please call my daughter",
+            "Please call my son"
+         ],
+         "change": [
+            "I want to see my friends",
+            "I miss you",
+            "I am lonely"
+         ]
+      },
+      "I want to sleep": {
+         "detail": [
+            "Please turn off the light",
+            "Wake me up later",
+            "Please close the door"
+         ],
+         "change": [
+            "I need to rest",
+            "I am not tired",
+            "Good night"
+         ]
+      },
+      "How are you?": {
+         "detail": [
+            "How are you today?",
+            "How is your family?",
+            "How was your week?"
+         ],
+         "change": [
+            "What did you do today?",
+            "I am fine, thank you",
+            "It is good to see you"
+         ]
+      },
+      "What did you do today?": {
+         "detail": [
+            "Did you go to work today?",
+            "Tell me about your day"
+         ],
+         "change": [
+            "How are you?",
+            "What will you do tomorrow?",
+            "Where did you go?"
+         ]
+      },
+      "When are you coming back?": {
+         "detail": [
+            "Are you coming back today?",
+            "Are you coming tomorrow?",
+            "Please come back soon"
+         ],
+         "change": [
+            "Please stay a little longer",
+            "Thank you for coming",
+            "Goodbye, see you soon"
+         ]
+      },
+      "Can I write a letter to someone?": {
+         "detail": [
+            "Can you help me write a letter?",
+            "Can you mail my letter?",
+            "Can I write to someone new?"
+         ],
+         "change": [
+            "Can I make a phone call?"
+         ]
+      },
+      "I love you": {
+         "detail": [
+            "I love you very much",
+            "I love you, thank you",
+            "I love you all"
+         ],
+         "change": [
+            "I miss you",
+            "Thank you for your help",
+            "You are a good friend"
+         ]
+      },
+      "I miss you": {
+         "detail": [
+            "I miss you very much",
+            "Please visit me soon",
+            "Please call me"
+         ],
+         "change": [
+            "I love you",
+            "When are you coming back?",
+            "I am lonely"
+         ]
+      },
+      "Please call my family": {
+         "detail": [
+            "Please call my daughter",
+            "Please call my son",
+            "Please call my sister"
+         ],
+         "change": [
+            "I want to see my family",
+            "Can I make a video call?",
+            "Tell them I love them"
+         ]
+      },
+      "Thank you for your help": {
+         "detail": [
+            "Thank you so much",
+            "Thank you for coming",
+            "Thank you for your patience"
+         ],
+         "change": [
+            "I love you",
+            "You are a good friend"
+         ]
+      },
+      "I want to see my friends": {
+         "detail": [
+            "Can my friends visit today?",
+            "Please invite my friends",
+            "Please call my friend"
+         ],
+         "change": [
+            "I want to see my family",
+            "I miss you"
+         ]
+      },
+      "Please play some music": {
+         "detail": [
+            "Please play quiet music",
+            "Please play it louder",
+            "Please play my favorite songs"
+         ],
+         "change": [
+            "Please stop the music",
+            "Let's sing together"
+         ]
+      },
+      "Let's do a puzzle": {
+         "detail": [
+            "Let's do an easy puzzle",
+            "Let's finish the puzzle",
+            "Let's do a word game"
+         ],
+         "change": [
+            "Let's watch a movie",
+            "Let's play a game",
+            "Let's look at photos"
+         ]
+      },
+      "Let's watch a movie": {
+         "detail": [
+            "Let's watch a funny movie",
+            "Let's watch it later"
+         ],
+         "change": [
+            "Let's do a puzzle",
+            "I want to watch TV",
+            "Let's look at photos"
+         ]
+      },
+      "Let's look at photos": {
+         "detail": [
+            "Let's look at family photos",
+            "Let's look at old photos",
+            "Show me your photos"
+         ],
+         "change": [
+            "Let's watch a movie",
+            "Let's do a puzzle",
+            "I want to see my family"
+         ]
+      }
+   }
+}

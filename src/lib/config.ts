@@ -1,4 +1,4 @@
-import { DEFAULT_SETTINGS, getDefaultConfig } from './defaults';
+import { DEFAULT_SETTINGS, getDefaultPackage } from './defaults';
 import { clampCols, clampInt, clampRows } from './paging';
 import { clampScale } from './scale';
 import type { Category, CategoryColor, Config, Settings, Tile, TileIcon } from './types';
@@ -8,13 +8,17 @@ export const LABEL_MAX = 60;
 export const SPEAK_MAX = 300;
 /** About 1.5 MB of base64; a 500px PNG is far smaller. Caps what one tile can cost in storage. */
 export const IMAGE_SRC_MAX = 2_000_000;
+/** Names of pictures in public/icons/custom/; strict, since the name becomes part of a path. */
+const CUSTOM_NAME_PATTERN = /^[a-z0-9-]{1,40}$/u;
 const DATA_URL_PATTERN = /^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/u;
+/** SHA-256 hex of the image bytes; see assets.ts. */
+export const ASSET_ID_PATTERN = /^[a-f0-9]{64}$/u;
 
 export type ValidationResult =
    | { ok: true; config: Config; warnings: string[] }
    | { ok: false; errors: string[] };
 
-function isRecord(value: unknown): value is Record<string, unknown> {
+export function isRecord(value: unknown): value is Record<string, unknown> {
    return (typeof value === 'object') && (value !== null) && !Array.isArray(value);
 }
 
@@ -54,15 +58,28 @@ export function normalizeSettings(raw: unknown): Settings {
 }
 
 /**
- * Accepts a bundled pictogram id or an inline image data URL. Anything else
- * (remote URLs included) becomes null: the app makes no network calls at runtime.
+ * Accepts a bundled pictogram id, a custom picture name, a stored asset id, or an
+ * inline image data URL. Anything else (remote URLs included) becomes null: the
+ * app makes no network calls at runtime. A bare number or string is the short form
+ * the bundled JSON files use for an ARASAAC id or a custom picture name.
+ *
+ * @example normalizeIcon(2349) // { kind: 'arasaac', id: 2349 }
  */
 export function normalizeIcon(raw: unknown): TileIcon | null {
+   if ((typeof raw === 'number') || (typeof raw === 'string')) {
+      return normalizeIcon((typeof raw === 'number') ? { kind: 'arasaac', id: raw } : { kind: 'custom', name: raw });
+   }
    if (!isRecord(raw)) {
       return null;
    }
+   if ((raw.kind === 'asset') && (typeof raw.id === 'string') && ASSET_ID_PATTERN.test(raw.id)) {
+      return { kind: 'asset', id: raw.id };
+   }
    if ((raw.kind === 'arasaac') && Number.isInteger(raw.id) && (Number(raw.id) > 0)) {
       return { kind: 'arasaac', id: Number(raw.id) };
+   }
+   if ((raw.kind === 'custom') && (typeof raw.name === 'string') && CUSTOM_NAME_PATTERN.test(raw.name)) {
+      return { kind: 'custom', name: raw.name };
    }
    const isImage = (raw.kind === 'image') && (typeof raw.src === 'string');
    if (isImage && (raw.src as string).length <= IMAGE_SRC_MAX && DATA_URL_PATTERN.test(raw.src as string)) {
@@ -71,12 +88,12 @@ export function normalizeIcon(raw: unknown): TileIcon | null {
    return null;
 }
 
-function normalizeColor(raw: unknown): CategoryColor {
+export function normalizeColor(raw: unknown): CategoryColor {
    return (CATEGORY_COLORS as readonly unknown[]).includes(raw) ? (raw as CategoryColor) : 'gray';
 }
 
 /** Gives a unique id; keeps `wanted` when it is free. */
-function claimId(wanted: unknown, prefix: string, used: Set<string>): string {
+export function claimId(wanted: unknown, prefix: string, used: Set<string>): string {
    const base = cleanText(wanted, 64) || prefix;
    let id = base;
    let counter = 2;
@@ -112,7 +129,7 @@ function normalizeTile(raw: unknown, where: string, used: Set<string>, errors: s
    return tile;
 }
 
-function normalizeTiles(raw: unknown, where: string, used: Set<string>, errors: string[]): Tile[] {
+export function normalizeTiles(raw: unknown, where: string, used: Set<string>, errors: string[]): Tile[] {
    if (!Array.isArray(raw)) {
       errors.push(`${where}: tiles must be a list`);
       return [];
@@ -123,32 +140,12 @@ function normalizeTiles(raw: unknown, where: string, used: Set<string>, errors: 
 }
 
 /**
- * Checks and repairs a config from storage or an imported file. Fatal problems
- * (not an object, no categories list) fail; bad single tiles are dropped and
- * listed in `warnings`, so one typo does not lose a whole vocabulary.
- *
- * @param unknown raw - parsed JSON
- * @return ValidationResult - repaired config, or the reasons it was rejected
+ * Checks topics from storage or a file; bad topics and tiles are dropped with a
+ * warning, and every id ends up unique within `usedIds`.
  */
-export function validateConfig(raw: unknown): ValidationResult {
-   if (!isRecord(raw)) {
-      return { ok: false, errors: ['The file is not a Talk Tiles config (expected a JSON object).'] };
-   }
-   if (!Array.isArray(raw.categories)) {
-      return { ok: false, errors: ['The config has no "categories" list.'] };
-   }
-   if ((raw.version !== undefined) && (raw.version !== 1)) {
-      return { ok: false, errors: [`Unsupported config version: ${String(raw.version)}.`] };
-   }
-
-   const warnings: string[] = [];
-   const usedIds = new Set<string>();
-   const core = (raw.core === undefined)
-      ? getDefaultConfig().core
-      : normalizeTiles(raw.core, 'Core row', usedIds, warnings);
-
+export function normalizeCategories(raw: readonly unknown[], usedIds: Set<string>, warnings: string[]): Category[] {
    const categories: Category[] = [];
-   raw.categories.forEach((item, index) => {
+   raw.forEach((item, index) => {
       const where = `Category ${index + 1}`;
       if (!isRecord(item)) {
          warnings.push(`${where}: not an object`);
@@ -174,27 +171,41 @@ export function validateConfig(raw: unknown): ValidationResult {
       }
       categories.push(category);
    });
+   return categories;
+}
+
+/**
+ * Checks and repairs an old version 1 config from storage or an imported file. Fatal problems
+ * (not an object, no categories list) fail; bad single tiles are dropped and
+ * listed in `warnings`, so one typo does not lose a whole vocabulary.
+ *
+ * @param unknown raw - parsed JSON
+ * @return ValidationResult - repaired config, or the reasons it was rejected
+ */
+export function validateConfig(raw: unknown): ValidationResult {
+   if (!isRecord(raw)) {
+      return { ok: false, errors: ['The file is not a Talk Tiles config (expected a JSON object).'] };
+   }
+   if (!Array.isArray(raw.categories)) {
+      return { ok: false, errors: ['The config has no "categories" list.'] };
+   }
+   if ((raw.version !== undefined) && (raw.version !== 1)) {
+      return { ok: false, errors: [`Unsupported config version: ${String(raw.version)}.`] };
+   }
+
+   const warnings: string[] = [];
+   const usedIds = new Set<string>();
+   const core = (raw.core === undefined)
+      ? getDefaultPackage().core
+      : normalizeTiles(raw.core, 'Core row', usedIds, warnings);
+
+   const categories = normalizeCategories(raw.categories, usedIds, warnings);
 
    return {
       ok: true,
       warnings,
       config: { version: 1, settings: normalizeSettings(raw.settings), core, categories },
    };
-}
-
-/** Parses the text of an imported file. */
-export function parseConfigJson(text: string): ValidationResult {
-   let parsed: unknown;
-   try {
-      parsed = JSON.parse(text);
-   } catch {
-      return { ok: false, errors: ['The file is not valid JSON.'] };
-   }
-   return validateConfig(parsed);
-}
-
-export function serializeConfig(config: Config): string {
-   return `${JSON.stringify(config, null, 2)}\n`;
 }
 
 /** New ids for tiles and categories added in the editor. */

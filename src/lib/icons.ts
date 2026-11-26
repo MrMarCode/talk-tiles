@@ -1,8 +1,10 @@
+import { assetUrls } from './assets';
 import type { TileIcon } from './types';
 
 const SEARCH_API = 'https://api.arasaac.org/v1/pictograms/en/search/';
 export const ARASAAC_CREDIT =
-   'Pictographic symbols: Sergio Palao, ARASAAC (arasaac.org), CC BY-NC-SA 4.0, Government of Aragon';
+   'Pictograms author: Sergio Palao. Origin: ARASAAC (http://www.arasaac.org). License: CC (BY-NC-SA). Owner: Government of Aragon (Spain)';
+export const ARASAAC_LICENSE_URL = 'https://creativecommons.org/licenses/by-nc-sa/4.0/';
 export const MAX_IMAGE_PX = 500;
 
 /** Relative path, so it resolves under any host folder the app is served from. */
@@ -10,7 +12,21 @@ export function getIconSrc(icon: TileIcon | null): string | null {
    if (!icon) {
       return null;
    }
-   return (icon.kind === 'arasaac') ? `icons/arasaac/${icon.id}.png` : icon.src;
+   switch (icon.kind) {
+      case 'arasaac': {
+         return `icons/arasaac/${icon.id}.png`;
+      }
+      case 'custom': {
+         return `icons/custom/${icon.name}.png`;
+      }
+      case 'asset': {
+         // Null until syncAssetUrls has read the picture from IndexedDB; the label shows meanwhile.
+         return assetUrls.get(icon.id) ?? null;
+      }
+      default: {
+         return icon.src;
+      }
+   }
 }
 
 export function getArasaacUrl(id: number, size: 300 | 500): string {

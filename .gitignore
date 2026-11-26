@@ -3,3 +3,6 @@ dist/
 .tmp/
 test-results/
 playwright-report/
+.env.local
+# Person-specific content packages; import them on the device, never commit them.
+private-packages/

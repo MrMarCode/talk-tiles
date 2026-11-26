@@ -1,11 +1,16 @@
 /**
  * Where a tile's picture comes from. `arasaac` points at a pictogram bundled in
- * public/icons/arasaac/; `image` holds a data URL (search pick or upload), so it
- * works offline and travels inside an exported config.
+ * public/icons/arasaac/; `custom` at our own picture in public/icons/custom/
+ * (for a symbol ARASAAC lacks, e.g. praying hands); `image` holds a data URL
+ * (search pick or upload), so it works offline and travels inside an exported file;
+ * `asset` names an image from an imported package zip, kept in IndexedDB by its
+ * SHA-256 hash, so two packages with the same picture store it once.
  */
 export type TileIcon =
    | { kind: 'arasaac'; id: number }
-   | { kind: 'image'; src: string };
+   | { kind: 'custom'; name: string }
+   | { kind: 'image'; src: string }
+   | { kind: 'asset'; id: string };
 
 /** One tappable word or phrase. */
 export interface Tile {
@@ -47,6 +52,7 @@ export interface Settings {
    suggestions: boolean;
 }
 
+/** The old single-key format (`talk-tiles:config`, export version 1); read only to migrate. */
 export interface Config {
    version: 1;
    settings: Settings;
@@ -54,9 +60,78 @@ export interface Config {
    categories: Category[];
 }
 
-/** Kept apart from Config so an exported config never carries the API key. */
+export interface GroupWord {
+   label: string;
+   icon: TileIcon | null;
+}
+
+/** A word group on the sentence builder page. */
+export interface WordGroup {
+   id: string;
+   label: string;
+   icon: TileIcon | null;
+   color: CategoryColor;
+   words: GroupWord[];
+}
+
+/** A topic on the first Sentences screen, e.g. "Need" with "I need water", "I need help", ... */
+export interface Starter {
+   id: string;
+   label: string;
+   icon: TileIcon | null;
+   sentences: string[];
+}
+
+/** What a picked sentence can turn into: more specific versions, and versions that change it. */
+export interface FollowUps {
+   detail: string[];
+   change: string[];
+}
+
+export const PACKAGE_FORMAT = 'talk-tiles-package';
+export const BACKUP_FORMAT = 'talk-tiles-backup';
+
+/**
+ * All words and sentences the app shows or learns from. Device settings, the
+ * history, and the AI key are not part of it, so a package can be shared.
+ */
+export interface ContentPackage {
+   format: typeof PACKAGE_FORMAT;
+   version: 2;
+   name: string;
+   description: string;
+   /** Free text about the person for the AI prompt, e.g. their interests. */
+   aboutUser: string;
+   core: Tile[];
+   categories: Category[];
+   groups: WordGroup[];
+   starters: Starter[];
+   /** Picked sentence → hand-written follow-ups. */
+   followUps: Record<string, FollowUps>;
+   /** Sentences the word guesses learn from before the person has a history. */
+   sentences: string[];
+}
+
+/** One sentence the person said; the history keeps one entry per sentence. */
+export interface HistoryEntry {
+   text: string;
+   count: number;
+   /** ISO-8601 time of the last use. */
+   lastUsed: string;
+}
+
+/** The full backup file: never holds the AI key or endpoint. */
+export interface Backup {
+   format: typeof BACKUP_FORMAT;
+   version: 2;
+   package: ContentPackage;
+   settings: Settings;
+   history: HistoryEntry[];
+}
+
+/** Kept apart from the package and settings; the key has its own store (see secrets.ts). */
 export interface AiSettings {
    enabled: boolean;
-   apiKey: string;
    model: string;
+   endpoint: string;
 }

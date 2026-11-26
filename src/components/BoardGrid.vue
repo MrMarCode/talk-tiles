@@ -7,8 +7,9 @@ export interface GridItem {
    label: string;
    icon: TileIcon | null;
    color: CategoryColor;
-   variant: 'word' | 'category';
+   variant: 'word' | 'category' | 'nav';
    ariaLabel?: string;
+   tag?: string;
 }
 
 defineProps<{ items: GridItem[]; cols: number; rows: number }>();
@@ -25,6 +26,7 @@ const emit = defineEmits<{ press: [key: string] }>();
          :color="item.color"
          :variant="item.variant"
          :aria-label="item.ariaLabel"
+         :tag="item.tag"
          @press="emit('press', item.key)"
       />
    </div>

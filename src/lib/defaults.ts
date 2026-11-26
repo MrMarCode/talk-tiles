@@ -1,6 +1,10 @@
 import vocab from './default-vocab.json';
-import type { Category, CategoryColor, Config, Settings, Tile, TileIcon } from './types';
-import { CATEGORY_COLORS } from './types';
+import corpus from './builder/corpus.json';
+import groupsJson from './builder/groups.json';
+import drillJson from './drill/sentences.json';
+import meta from './default-package.json';
+import type { Category, CategoryColor, ContentPackage, FollowUps, Settings, Starter, Tile, TileIcon, WordGroup } from './types';
+import { CATEGORY_COLORS, PACKAGE_FORMAT } from './types';
 
 export const DEFAULT_SETTINGS: Settings = {
    scale: 1,
@@ -18,19 +22,24 @@ export const DEFAULT_SETTINGS: Settings = {
 interface VocabTile {
    label: string;
    speak?: string;
-   icon: number | null;
+   icon: number | string | null;
+   /** Says the tile at once on tap; a category sets it for all its tiles. */
+   phrase?: boolean;
 }
 
 interface VocabCategory extends VocabTile {
    id: string;
    color: string;
    grid?: { cols: number; rows: number };
-   phrase?: boolean;
    tiles: VocabTile[];
 }
 
-function toIcon(id: number | null): TileIcon | null {
-   return (id === null) ? null : { kind: 'arasaac', id };
+/** A number is an ARASAAC id; a string names a picture in public/icons/custom/. */
+export function toIcon(id: number | string | null): TileIcon | null {
+   if (id === null) {
+      return null;
+   }
+   return (typeof id === 'string') ? { kind: 'custom', name: id } : { kind: 'arasaac', id };
 }
 
 function toColor(color: string): CategoryColor {
@@ -54,7 +63,7 @@ function toCategory(spec: VocabCategory): Category {
       label: spec.label,
       icon: toIcon(spec.icon),
       color: toColor(spec.color),
-      tiles: spec.tiles.map((tile, index) => toTile(tile, `${spec.id}-${index + 1}`, spec.phrase === true)),
+      tiles: spec.tiles.map((tile, index) => toTile(tile, `${spec.id}-${index + 1}`, (spec.phrase ?? tile.phrase) === true)),
    };
    if (spec.grid) {
       category.grid = { ...spec.grid };
@@ -62,12 +71,56 @@ function toCategory(spec: VocabCategory): Category {
    return category;
 }
 
-/** Builds a fresh default config. A new object each call, so edits never touch the defaults. */
-export function getDefaultConfig(): Config {
+/** Shape of src/lib/builder/groups.json; `icon` is the short form, as in default-vocab.json. */
+interface GroupSpec {
+   id: string;
+   label: string;
+   icon: number | string | null;
+   color: string;
+   words: { label: string; icon: number | string | null }[];
+}
+
+/** Shape of src/lib/drill/sentences.json. */
+interface StarterSpec {
+   id: string;
+   label: string;
+   icon: number | null;
+   sentences: string[];
+}
+
+function toGroup(spec: GroupSpec): WordGroup {
    return {
-      version: 1,
-      settings: { ...DEFAULT_SETTINGS },
+      id: spec.id,
+      label: spec.label,
+      icon: toIcon(spec.icon),
+      color: toColor(spec.color),
+      words: spec.words.map((word) => ({ label: word.label, icon: toIcon(word.icon) })),
+   };
+}
+
+/**
+ * Builds the bundled generic package from the JSON files in src/lib. A new
+ * object each call, so edits never touch the defaults.
+ */
+export function getDefaultPackage(): ContentPackage {
+   const followUps = drillJson.followUps as Record<string, FollowUps>;
+   return {
+      format: PACKAGE_FORMAT,
+      version: 2,
+      name: meta.name,
+      description: meta.description,
+      aboutUser: meta.aboutUser,
       core: (vocab.core as VocabTile[]).map((tile, index) => toTile(tile, `core-${index + 1}`, false)),
       categories: (vocab.categories as VocabCategory[]).map(toCategory),
+      groups: (groupsJson as GroupSpec[]).map(toGroup),
+      starters: (drillJson.starters as StarterSpec[]).map((starter): Starter => ({
+         id: starter.id,
+         label: starter.label,
+         icon: toIcon(starter.icon),
+         sentences: [...starter.sentences],
+      })),
+      followUps: Object.fromEntries(Object.entries(followUps)
+         .map(([key, value]) => [key, { detail: [...value.detail], change: [...value.change] }])),
+      sentences: [...(corpus as string[])],
    };
 }

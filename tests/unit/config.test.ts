@@ -1,20 +1,22 @@
 import { describe, expect, it } from 'vitest';
-import { normalizeIcon, normalizeSettings, parseConfigJson, serializeConfig, validateConfig } from '../../src/lib/config';
-import { DEFAULT_SETTINGS, getDefaultConfig } from '../../src/lib/defaults';
+import { normalizeIcon, normalizeSettings, validateConfig } from '../../src/lib/config';
+import { DEFAULT_SETTINGS, getDefaultPackage } from '../../src/lib/defaults';
+import { validatePackage } from '../../src/lib/package';
 
 const PNG_DATA_URL = 'data:image/png;base64,iVBORw0KGgo=';
 
-describe('getDefaultConfig', () => {
+describe('getDefaultPackage', () => {
 
-   it('passes its own validation without warnings', () => {
-      const result = validateConfig(getDefaultConfig());
-      expect(result.ok && result.warnings).toEqual([]);
+   it('passes its own validation without warnings or changes', () => {
+      const result = validatePackage(getDefaultPackage());
+      expect(result.ok && [result.warnings, result.package]).toEqual([[], getDefaultPackage()]);
    });
 
    it('gives every default tile a bundled pictogram', () => {
-      const config = getDefaultConfig();
+      const config = getDefaultPackage();
       const tiles = [...config.core, ...config.categories.flatMap((cat) => cat.tiles)];
-      expect(tiles.filter((tile) => tile.icon?.kind !== 'arasaac').map((tile) => tile.label)).toEqual([]);
+      const isBundled = (kind?: string) => (kind === 'arasaac') || (kind === 'custom');
+      expect(tiles.filter((tile) => !isBundled(tile.icon?.kind)).map((tile) => tile.label)).toEqual([]);
    });
 
    it('uses a 5 x 4 grid', () => {
@@ -22,14 +24,15 @@ describe('getDefaultConfig', () => {
    });
 
    it('returns a new object on each call', () => {
-      const first = getDefaultConfig();
+      const first = getDefaultPackage();
       first.categories[0].label = 'changed';
-      expect(getDefaultConfig().categories[0].label).not.toBe('changed');
+      first.sentences.push('changed');
+      expect([getDefaultPackage().categories[0].label, getDefaultPackage().sentences.includes('changed')]).toEqual(['Yes / No', false]);
    });
 
 });
 
-describe('validateConfig', () => {
+describe('validateConfig (old version 1 files)', () => {
 
    it('rejects a non-object', () => {
       expect(validateConfig([]).ok).toBe(false);
@@ -75,7 +78,7 @@ describe('validateConfig', () => {
 
    it('uses the default core row when the file has none', () => {
       const result = validateConfig({ categories: [] });
-      expect(result.ok && result.config.core.length).toBe(getDefaultConfig().core.length);
+      expect(result.ok && result.config.core.length).toBe(getDefaultPackage().core.length);
    });
 
    it('removes control characters and trims labels', () => {
@@ -87,12 +90,33 @@ describe('validateConfig', () => {
 
 describe('normalizeIcon', () => {
 
+   it('keeps a custom picture name', () => {
+      expect(normalizeIcon({ kind: 'custom', name: 'pray' })).toEqual({ kind: 'custom', name: 'pray' });
+   });
+
+   it('drops a custom name that could leave the picture folder', () => {
+      expect(normalizeIcon({ kind: 'custom', name: '../secret' })).toBeNull();
+   });
+
    it('keeps a bundled pictogram id', () => {
       expect(normalizeIcon({ kind: 'arasaac', id: 2349 })).toEqual({ kind: 'arasaac', id: 2349 });
    });
 
    it('keeps an inline PNG data URL', () => {
       expect(normalizeIcon({ kind: 'image', src: PNG_DATA_URL })).toEqual({ kind: 'image', src: PNG_DATA_URL });
+   });
+
+   it('keeps a stored asset id', () => {
+      const id = 'a'.repeat(64);
+      expect(normalizeIcon({ kind: 'asset', id })).toEqual({ kind: 'asset', id });
+   });
+
+   it('rejects an asset id that is not a SHA-256 hash', () => {
+      expect(normalizeIcon({ kind: 'asset', id: '../x' })).toBeNull();
+   });
+
+   it('reads the short forms of the bundled JSON files', () => {
+      expect([normalizeIcon(2349), normalizeIcon('pray')]).toEqual([{ kind: 'arasaac', id: 2349 }, { kind: 'custom', name: 'pray' }]);
    });
 
    it('rejects a remote URL, so the app never loads from the network', () => {
@@ -123,22 +147,6 @@ describe('normalizeSettings', () => {
    it('ignores wrong types', () => {
       const settings = normalizeSettings({ speakOnTap: 'yes', voiceURI: 42 });
       expect([settings.speakOnTap, settings.voiceURI]).toEqual([false, null]);
-   });
-
-});
-
-describe('parseConfigJson', () => {
-
-   it('round-trips an exported config', () => {
-      const config = getDefaultConfig();
-      config.settings.cols = 3;
-      const result = parseConfigJson(serializeConfig(config));
-      expect(result.ok && result.config).toEqual(config);
-   });
-
-   it('rejects text that is not JSON', () => {
-      const result = parseConfigJson('not json');
-      expect(!result.ok && result.errors).toEqual(['The file is not valid JSON.']);
    });
 
 });
