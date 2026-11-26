@@ -2,24 +2,21 @@
 import type { SentenceItem } from '../lib/sentence';
 
 defineProps<{ items: SentenceItem[]; canSpeak: boolean }>();
-const emit = defineEmits<{ speak: []; showBig: []; deleteLast: []; clear: [] }>();
+const emit = defineEmits<{ speak: []; deleteLast: []; clear: [] }>();
 </script>
 
 <template>
    <header class="bar">
       <div class="sentence" role="status" aria-live="polite" aria-label="Sentence" data-testid="sentence">
-         <span v-if="!items.length" class="placeholder">Tap pictures to build a sentence</span>
+         <span v-if="!items.length" class="placeholder">Tap words or topics to build a sentence</span>
          <span v-for="item in items" :key="item.key" class="word">
             <!-- The space keeps words apart in the text a screen reader reads; the flex gap does the visual spacing. -->
             {{ `${item.speak} ` }}
          </span>
       </div>
       <div class="actions">
-         <button type="button" class="big-btn primary" :disabled="!items.length || !canSpeak" @click="emit('speak')">
+         <button type="button" class="big-btn primary speak" :disabled="!items.length || !canSpeak" @click="emit('speak')">
             <span aria-hidden="true">🔊</span> Speak
-         </button>
-         <button type="button" class="big-btn" :disabled="!items.length" @click="emit('showBig')">
-            <span aria-hidden="true">⛶</span> Show big
          </button>
          <button type="button" class="big-btn" :disabled="!items.length" aria-label="Delete last word" @click="emit('deleteLast')">
             <span aria-hidden="true">⌫</span> Delete
@@ -79,7 +76,6 @@ const emit = defineEmits<{ speak: []; showBig: []; deleteLast: []; clear: [] }>(
    white-space: nowrap;
 }
 
-
 .actions {
    flex: 0 0 auto;
    display: grid;
@@ -90,6 +86,11 @@ const emit = defineEmits<{ speak: []; showBig: []; deleteLast: []; clear: [] }>(
 .actions .big-btn {
    min-height: 0;
    font-size: calc(var(--label) * 0.9);
+}
+
+/* Speak is the main action: it takes the full height of the two small buttons. */
+.speak {
+   grid-row: span 2;
 }
 
 .danger {

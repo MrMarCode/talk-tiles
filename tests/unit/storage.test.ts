@@ -118,7 +118,7 @@ describe('AI key store', () => {
       const storage = makeMemoryStorage();
       setApiKey(FAKE_KEY, storage);
       const pkg = getDefaultPackage();
-      const backup = JSON.stringify(createBackup(pkg, DEFAULT_SETTINGS, []));
+      const backup = JSON.stringify(createBackup(pkg, DEFAULT_SETTINGS, [], []));
       const text = `${serializePackage(pkg)}${backup}`;
       expect([text.includes(FAKE_KEY), text.includes(DEFAULT_AI_ENDPOINT)]).toEqual([false, false]);
    });

@@ -1,3 +1,5 @@
+import type { WordEntry } from './word-memory';
+
 /**
  * Where a tile's picture comes from. `arasaac` points at a pictogram bundled in
  * public/icons/arasaac/; `custom` at our own picture in public/icons/custom/
@@ -82,10 +84,14 @@ export interface Starter {
    sentences: string[];
 }
 
-/** What a picked sentence can turn into: more specific versions, and versions that change it. */
+/**
+ * Alternatives for a spoken sentence: similar ones say the same thing another
+ * way ("I need water" → "I am thirsty"); contrast ones say a related but
+ * opposite thing ("I feel hot" → "I feel cold").
+ */
 export interface FollowUps {
-   detail: string[];
-   change: string[];
+   similar: string[];
+   contrast: string[];
 }
 
 export const PACKAGE_FORMAT = 'talk-tiles-package';
@@ -106,8 +112,10 @@ export interface ContentPackage {
    categories: Category[];
    groups: WordGroup[];
    starters: Starter[];
-   /** Picked sentence → hand-written follow-ups. */
+   /** Spoken sentence → hand-written alternatives. */
    followUps: Record<string, FollowUps>;
+   /** Word or short phrase → its opposite, looked up both ways, e.g. "hot" → "cold". */
+   antonyms: Record<string, string>;
    /** Sentences the word guesses learn from before the person has a history. */
    sentences: string[];
 }
@@ -127,6 +135,8 @@ export interface Backup {
    package: ContentPackage;
    settings: Settings;
    history: HistoryEntry[];
+   /** Her remembered words; an older backup without them restores an empty list. */
+   words: WordEntry[];
 }
 
 /** Kept apart from the package and settings; the key has its own store (see secrets.ts). */

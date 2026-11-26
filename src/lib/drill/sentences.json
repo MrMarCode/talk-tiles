@@ -93,404 +93,345 @@
    ],
    "followUps": {
       "I need water": {
-         "detail": [
-            "I need cold water",
-            "I need water with a straw",
+         "similar": [
+            "I am thirsty",
+            "Can I have a drink, please?",
             "I need a little water now"
          ],
-         "change": [
-            "I need juice",
-            "I need coffee",
-            "I am thirsty",
-            "Can I have a drink, please?"
+         "contrast": [
+            "I am not thirsty",
+            "I have enough water"
          ]
       },
       "I need help": {
-         "detail": [
-            "I need help getting up",
-            "I need help with my glasses",
-            "I need help to eat",
-            "I need help to sit up"
-         ],
-         "change": [
+         "similar": [
+            "Can you help me, please?",
             "Please help me now",
-            "I need food",
-            "I need my medicine",
-            "Can you help me, please?"
+            "I need help getting up"
+         ],
+         "contrast": [
+            "I am fine on my own",
+            "I don't need help"
          ]
       },
       "I need help getting up": {
-         "detail": [
+         "similar": [
             "Help me get up slowly",
-            "Help me get to the chair",
             "Help me get up from bed"
          ],
-         "change": [
+         "contrast": [
             "I need help to lie down",
-            "I need help to turn over",
             "I want to stay in bed"
          ]
       },
       "I need help with my glasses": {
-         "detail": [
-            "Please clean my glasses",
+         "similar": [
             "Please put my glasses on",
-            "Please take my glasses off"
+            "Please clean my glasses"
          ],
-         "change": [
-            "I need my phone",
-            "I need help to read"
+         "contrast": [
+            "Please take my glasses off",
+            "I don't need my glasses"
          ]
       },
       "I need the bathroom": {
-         "detail": [
-            "I need the bathroom now",
-            "I need help in the bathroom",
-            "I need to wash my hands"
+         "similar": [
+            "I need the toilet",
+            "I need the bathroom now"
          ],
-         "change": [
-            "I need a shower",
-            "I need to change my clothes",
-            "I need to brush my teeth"
+         "contrast": [
+            "I don't need the bathroom",
+            "I just went to the bathroom"
          ]
       },
       "I need to rest": {
-         "detail": [
-            "I need to rest for a while",
-            "I need to lie down",
-            "Please close the curtains"
+         "similar": [
+            "I need a break",
+            "I need to lie down"
          ],
-         "change": [
-            "I am tired",
-            "I want to sleep",
-            "Please let me be quiet now"
+         "contrast": [
+            "I feel awake",
+            "I want to get up"
          ]
       },
       "I need the doctor": {
-         "detail": [
+         "similar": [
             "Please call the doctor",
-            "I need the doctor today",
             "I need the nurse"
          ],
-         "change": [
-            "I am in pain",
-            "I need my medicine",
-            "I do not feel well"
+         "contrast": [
+            "I feel fine",
+            "I don't need the doctor"
          ]
       },
       "I need my medicine": {
-         "detail": [
-            "I need my pain medicine",
+         "similar": [
             "Is it time for my medicine?",
-            "I need my medicine with water"
+            "I need my pain medicine"
          ],
-         "change": [
-            "I need the doctor",
+         "contrast": [
             "I already took my medicine",
-            "I need help"
+            "I don't need medicine now"
          ]
       },
       "I need a blanket": {
-         "detail": [
-            "I need a warm blanket",
-            "Please take the blanket off",
-            "I need a pillow"
-         ],
-         "change": [
+         "similar": [
             "I am cold",
+            "I need a warm blanket"
+         ],
+         "contrast": [
             "I am hot",
-            "Please open the window"
+            "Please take the blanket off"
          ]
       },
       "I am tired": {
-         "detail": [
+         "similar": [
             "I am very tired",
-            "I am tired, but happy",
-            "I am too tired to talk"
+            "I want to sleep"
          ],
-         "change": [
-            "I need to rest",
-            "I want to sleep",
-            "I feel better now"
+         "contrast": [
+            "I feel awake",
+            "I have lots of energy"
          ]
       },
       "I am in pain": {
-         "detail": [
-            "My back hurts",
-            "My head hurts",
-            "My arm hurts",
-            "My legs hurt"
+         "similar": [
+            "It hurts",
+            "I need my pain medicine"
          ],
-         "change": [
-            "I need my medicine",
-            "I need the doctor",
+         "contrast": [
+            "I am fine",
             "The pain is better now"
          ]
       },
       "My back hurts": {
-         "detail": [
+         "similar": [
             "My back hurts a lot",
-            "My back hurts a little",
-            "Please move my pillow"
+            "My back is sore"
          ],
-         "change": [
-            "My neck hurts",
-            "My head hurts",
-            "I need my medicine"
+         "contrast": [
+            "My back feels better",
+            "My back is fine now"
          ]
       },
       "I am happy": {
-         "detail": [
-            "I am happy to see you",
-            "I am happy today",
+         "similar": [
+            "I feel good",
             "That makes me happy"
          ],
-         "change": [
+         "contrast": [
             "I am sad",
-            "Thank you so much",
-            "I love you"
+            "I feel bad"
          ]
       },
       "I am sad": {
-         "detail": [
-            "I am sad today",
-            "Please stay with me",
-            "I want to talk"
+         "similar": [
+            "I feel down",
+            "I am unhappy"
          ],
-         "change": [
-            "I am lonely",
-            "I am happy"
+         "contrast": [
+            "I am happy",
+            "I feel good"
          ]
       },
       "I feel better": {
-         "detail": [
+         "similar": [
             "I feel much better today",
-            "I feel a little better",
             "The pain is better now"
          ],
-         "change": [
-            "I am tired",
-            "I am happy",
-            "Thank you for your help"
+         "contrast": [
+            "I feel worse",
+            "I don't feel well"
          ]
       },
       "I am lonely": {
-         "detail": [
+         "similar": [
             "Please stay with me",
-            "Please call my family",
-            "Please visit me more"
+            "I want some company"
          ],
-         "change": [
-            "I am sad",
-            "I want to see my family",
-            "Can you sit with me?"
+         "contrast": [
+            "I want to be alone",
+            "I am glad you are here"
          ]
       },
       "I want to go outside": {
-         "detail": [
-            "I want to sit in the garden",
-            "I want to go for a walk",
-            "I want some fresh air"
+         "similar": [
+            "I want some fresh air",
+            "I want to go for a walk"
          ],
-         "change": [
-            "Please open the window",
+         "contrast": [
             "I want to stay inside",
-            "Is it cold outside?"
+            "I want to stay home"
          ]
       },
       "I want to watch TV": {
-         "detail": [
-            "I want to watch the news",
-            "Please turn it up"
+         "similar": [
+            "Please turn on the TV",
+            "I want to watch the news"
          ],
-         "change": [
+         "contrast": [
             "Please turn off the TV",
-            "I want to listen to music",
-            "Let's watch a movie"
+            "I don't want to watch TV"
          ]
       },
       "I want to listen to music": {
-         "detail": [
-            "Please play quiet music",
-            "Please turn it down"
+         "similar": [
+            "Please play some music",
+            "Please play quiet music"
          ],
-         "change": [
-            "I want to watch TV",
+         "contrast": [
             "I want silence now",
-            "Let's sing together"
+            "Please stop the music"
          ]
       },
       "I want to see my family": {
-         "detail": [
+         "similar": [
             "When is my family coming?",
-            "Please call my daughter",
-            "Please call my son"
+            "Please call my family"
          ],
-         "change": [
-            "I want to see my friends",
-            "I miss you",
-            "I am lonely"
+         "contrast": [
+            "I want to be alone",
+            "I don't want visitors today"
          ]
       },
       "I want to sleep": {
-         "detail": [
-            "Please turn off the light",
-            "Wake me up later",
-            "Please close the door"
-         ],
-         "change": [
+         "similar": [
             "I need to rest",
-            "I am not tired",
-            "Good night"
+            "Please turn off the light"
+         ],
+         "contrast": [
+            "I want to get up",
+            "I am not tired"
          ]
       },
       "How are you?": {
-         "detail": [
+         "similar": [
             "How are you today?",
-            "How is your family?",
-            "How was your week?"
+            "How is your day?"
          ],
-         "change": [
-            "What did you do today?",
+         "contrast": [
             "I am fine, thank you",
-            "It is good to see you"
+            "I am not well today"
          ]
       },
       "What did you do today?": {
-         "detail": [
-            "Did you go to work today?",
-            "Tell me about your day"
+         "similar": [
+            "Tell me about your day",
+            "How was your day?"
          ],
-         "change": [
-            "How are you?",
+         "contrast": [
             "What will you do tomorrow?",
-            "Where did you go?"
+            "What did you do yesterday?"
          ]
       },
       "When are you coming back?": {
-         "detail": [
-            "Are you coming back today?",
-            "Are you coming tomorrow?",
-            "Please come back soon"
+         "similar": [
+            "Please come back soon",
+            "Are you coming back today?"
          ],
-         "change": [
+         "contrast": [
             "Please stay a little longer",
-            "Thank you for coming",
             "Goodbye, see you soon"
          ]
       },
       "Can I write a letter to someone?": {
-         "detail": [
+         "similar": [
             "Can you help me write a letter?",
-            "Can you mail my letter?",
-            "Can I write to someone new?"
+            "Can I send a message?"
          ],
-         "change": [
-            "Can I make a phone call?"
+         "contrast": [
+            "Can I make a phone call?",
+            "Did I get any letters?"
          ]
       },
       "I love you": {
-         "detail": [
+         "similar": [
             "I love you very much",
-            "I love you, thank you",
-            "I love you all"
+            "You mean a lot to me"
          ],
-         "change": [
+         "contrast": [
             "I miss you",
-            "Thank you for your help",
-            "You are a good friend"
+            "I am upset with you"
          ]
       },
       "I miss you": {
-         "detail": [
+         "similar": [
             "I miss you very much",
-            "Please visit me soon",
-            "Please call me"
+            "Please visit me soon"
          ],
-         "change": [
-            "I love you",
-            "When are you coming back?",
-            "I am lonely"
+         "contrast": [
+            "I am glad you are here",
+            "I love having you here"
          ]
       },
       "Please call my family": {
-         "detail": [
+         "similar": [
             "Please call my daughter",
-            "Please call my son",
-            "Please call my sister"
+            "Please call my son"
          ],
-         "change": [
-            "I want to see my family",
-            "Can I make a video call?",
-            "Tell them I love them"
+         "contrast": [
+            "Please don't call anyone",
+            "I want to be alone"
          ]
       },
       "Thank you for your help": {
-         "detail": [
+         "similar": [
             "Thank you so much",
-            "Thank you for coming",
-            "Thank you for your patience"
+            "Thank you for coming"
          ],
-         "change": [
-            "I love you",
-            "You are a good friend"
+         "contrast": [
+            "I can do it myself",
+            "Please don't help me"
          ]
       },
       "I want to see my friends": {
-         "detail": [
+         "similar": [
             "Can my friends visit today?",
-            "Please invite my friends",
             "Please call my friend"
          ],
-         "change": [
-            "I want to see my family",
-            "I miss you"
+         "contrast": [
+            "I want to be alone",
+            "I don't want visitors today"
          ]
       },
       "Please play some music": {
-         "detail": [
+         "similar": [
             "Please play quiet music",
-            "Please play it louder",
             "Please play my favorite songs"
          ],
-         "change": [
+         "contrast": [
             "Please stop the music",
-            "Let's sing together"
+            "Please turn the music down"
          ]
       },
       "Let's do a puzzle": {
-         "detail": [
+         "similar": [
             "Let's do an easy puzzle",
-            "Let's finish the puzzle",
             "Let's do a word game"
          ],
-         "change": [
-            "Let's watch a movie",
-            "Let's play a game",
-            "Let's look at photos"
+         "contrast": [
+            "Let's stop the puzzle",
+            "I don't want to play now"
          ]
       },
       "Let's watch a movie": {
-         "detail": [
-            "Let's watch a funny movie",
-            "Let's watch it later"
+         "similar": [
+            "Let's watch a film",
+            "Let's watch something funny"
          ],
-         "change": [
-            "Let's do a puzzle",
-            "I want to watch TV",
-            "Let's look at photos"
+         "contrast": [
+            "Let's turn off the TV",
+            "I don't want to watch anything"
          ]
       },
       "Let's look at photos": {
-         "detail": [
-            "Let's look at family photos",
-            "Let's look at old photos",
-            "Show me your photos"
+         "similar": [
+            "Can I see some photos?",
+            "Let's look at family photos"
          ],
-         "change": [
-            "Let's watch a movie",
-            "Let's do a puzzle",
-            "I want to see my family"
+         "contrast": [
+            "Let's put the photos away",
+            "I don't want to look now"
          ]
       }
    }

@@ -13,7 +13,7 @@ const props = defineProps<{
     */
    variant?: 'word' | 'category' | 'nav';
    ariaLabel?: string;
-   /** Small word in the top corner, e.g. "more detail" on a Sentences tile. */
+   /** Small mark in the top corner, e.g. "≈" on a similar alternative. */
    tag?: string;
 }>();
 
@@ -90,14 +90,17 @@ const isShort = computed(() => Array.from(props.label.trim()).length <= 2);
    position: absolute;
    top: 4%;
    right: 4%;
-   font-size: calc(var(--label) * 0.65);
+   font-size: calc(var(--label) * 1.1);
    font-weight: 700;
+   line-height: 1;
    color: var(--muted);
 }
 
 .tile-icon {
-   flex: 1 1 auto;
+   /* The picture takes what the label leaves, but never more than half the tile. */
+   flex: 1 1 0;
    min-height: 0;
+   max-height: 52%;
    width: 100%;
    object-fit: contain;
    pointer-events: none;
@@ -111,8 +114,8 @@ const isShort = computed(() => Array.from(props.label.trim()).length <= 2);
 .tile-label {
    flex: 0 0 auto;
    max-width: 100%;
-   /* Shrinks with small tiles (many rows) so long words still fit. */
-   font-size: min(var(--label), 21cqh, 18cqw);
+   /* About 1.5x the base size; shrinks with small tiles so 2 lines still fit under the picture. */
+   font-size: min(calc(var(--label) * 1.5), 21cqh, 17cqw);
    font-weight: 700;
    line-height: 1.1;
    text-align: center;
@@ -135,13 +138,14 @@ const isShort = computed(() => Array.from(props.label.trim()).length <= 2);
       width: auto;
       height: 100%;
       flex: 0 0 auto;
-      max-width: 40%;
+      max-height: 100%;
+      max-width: 34%;
    }
 
    .tile-label {
       flex: 0 1 auto;
       min-width: 0;
-      font-size: min(calc(var(--label) * 1.2), 34cqh, 10cqw);
+      font-size: min(calc(var(--label) * 1.7), 38cqh, 11cqw);
       text-align: left;
    }
 }

@@ -1,6 +1,7 @@
 import { claimId, cleanText, isRecord, LABEL_MAX, normalizeCategories, normalizeColor, normalizeIcon, normalizeSettings, normalizeTiles, validateConfig } from './config';
 import { getDefaultPackage } from './defaults';
 import { parseHistoryValue } from './history';
+import { parseWordsValue, type WordEntry } from './word-memory';
 import type { Backup, Category, ContentPackage, FollowUps, HistoryEntry, Settings, Starter, Tile, WordGroup } from './types';
 import { BACKUP_FORMAT, PACKAGE_FORMAT } from './types';
 
@@ -90,7 +91,30 @@ function normalizeFollowUps(raw: unknown, warnings: string[]): Record<string, Fo
          return [];
       }
       const where = `Follow-ups for "${text}"`;
-      return [[text, { detail: cleanSentences(value.detail, where, warnings), change: cleanSentences(value.change, where, warnings) }]];
+      // Files from before the rename hold {detail, change}; they map to {similar, contrast}.
+      const similar = (value.similar === undefined) ? value.detail : value.similar;
+      const contrast = (value.contrast === undefined) ? value.change : value.contrast;
+      return [[text, { similar: cleanSentences(similar, where, warnings), contrast: cleanSentences(contrast, where, warnings) }]];
+   }));
+}
+
+/** Word → opposite, lower case; a bad pair is dropped. A missing map gives the defaults. */
+function normalizeAntonyms(raw: unknown, warnings: string[]): Record<string, string> {
+   if (raw === undefined) {
+      return getDefaultPackage().antonyms;
+   }
+   if (!isRecord(raw)) {
+      warnings.push('Antonyms: not an object');
+      return {};
+   }
+   return Object.fromEntries(Object.entries(raw).flatMap(([key, value]) => {
+      const word = cleanText(key, LABEL_MAX).toLowerCase();
+      const opposite = cleanText(value, LABEL_MAX).toLowerCase();
+      if (!word || !opposite) {
+         warnings.push(`Antonym for "${word}": missing`);
+         return [];
+      }
+      return [[word, opposite]];
    }));
 }
 
@@ -128,6 +152,7 @@ export function validatePackage(raw: unknown): PackageResult {
       groups: normalizeGroups(raw.groups, new Set(), warnings),
       starters: normalizeStarters(raw.starters, new Set(), warnings),
       followUps: normalizeFollowUps(raw.followUps, warnings),
+      antonyms: normalizeAntonyms(raw.antonyms, warnings),
       sentences: cleanSentences(raw.sentences, 'Sentences', warnings),
    };
    return { ok: true, package: pkg, warnings };
@@ -171,6 +196,7 @@ export function parseImport(raw: unknown): ImportResult {
       package: result.package,
       settings: normalizeSettings(raw.settings),
       history: parseHistoryValue(raw.history, new Date()),
+      words: parseWordsValue(raw.words, new Date()),
    };
    return { ok: true, kind: 'backup', backup, warnings: result.warnings };
 }
@@ -190,9 +216,14 @@ export function serializePackage(pkg: ContentPackage): string {
    return `${JSON.stringify(pkg, null, 2)}\n`;
 }
 
-/** Only the three parts are copied, so the AI key and endpoint can never end up in the file. */
-export function createBackup(pkg: ContentPackage, settings: Settings, history: readonly HistoryEntry[]): Backup {
-   return { format: BACKUP_FORMAT, version: 2, package: pkg, settings, history: [...history] };
+/** Only these parts are copied, so the AI key and endpoint can never end up in the file. */
+export function createBackup(
+   pkg: ContentPackage,
+   settings: Settings,
+   history: readonly HistoryEntry[],
+   words: readonly WordEntry[] = [],
+): Backup {
+   return { format: BACKUP_FORMAT, version: 2, package: pkg, settings, history: [...history], words: [...words] };
 }
 
 export interface MergeSummary {
@@ -284,11 +315,15 @@ export function mergePackages(base: ContentPackage, extra: ContentPackage): { pa
    const followUps = { ...base.followUps };
    let followUpCount = 0;
    for (const [key, value] of Object.entries(extra.followUps)) {
-      const current = followUps[key] ?? { detail: [], change: [] };
-      const detail = getNew(current.detail, value.detail, toKey);
-      const change = getNew(current.change, value.change, toKey);
-      followUpCount += detail.length + change.length;
-      followUps[key] = { detail: [...current.detail, ...detail], change: [...current.change, ...change] };
+      const current = followUps[key] ?? { similar: [], contrast: [] };
+      const similar = getNew(current.similar, value.similar, toKey);
+      const contrast = getNew(current.contrast, value.contrast, toKey);
+      followUpCount += similar.length + contrast.length;
+      followUps[key] = { similar: [...current.similar, ...similar], contrast: [...current.contrast, ...contrast] };
+   }
+   const newAntonyms = Object.entries(extra.antonyms).filter(([word]) => !(word in base.antonyms));
+   if (newAntonyms.length) {
+      summary.added.push(`${newAntonyms.length} antonyms`);
    }
    if (followUpCount) {
       summary.added.push(`${followUpCount} follow-up sentences`);
@@ -304,6 +339,7 @@ export function mergePackages(base: ContentPackage, extra: ContentPackage): { pa
       groups,
       starters,
       followUps,
+      antonyms: { ...base.antonyms, ...Object.fromEntries(newAntonyms) },
       sentences: [...base.sentences, ...newSentences],
    };
    // A second pass makes tile ids unique, since the two files may share ids such as "food-1".

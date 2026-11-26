@@ -2,8 +2,7 @@
 
 Talk Tiles is a picture board for an iPad touch screen. A person with limited motor
 skills taps large picture tiles to build a sentence. The person next to them reads the
-sentence in the top bar, or in full screen with "Show big". "Speak" reads the sentence
-aloud with the browser voice.
+sentence in the top bar. "Speak" reads the sentence aloud with the browser voice.
 
 The app is static. It has no backend and no accounts. The board makes no network calls,
 except for two features that you turn on yourself: AI suggestions and the picture search
@@ -12,13 +11,17 @@ in the editor.
 ## Terms used in this document
 
 - **Tile**: one picture button with a label, for example "water".
-- **Topic**: a group of tiles, for example "Eat & Drink". The home page shows the topics.
-- **Core row**: the row of common words (I, you, want, ...) that is always visible.
+- **Topic**: a group of tiles, for example "Eat & Drink". Each topic is a concept on the
+  main screen.
+- **Core row**: common words (I, you, want, ...) in the package. The main screen does not
+  show them as a row; the guesses and word groups offer them.
 - **Content package**: all words and sentences the app shows or learns from: tiles,
   topics, word groups, sentence topics, and the corpus. One JSON file.
 - **Settings**: the device settings (size, grid, voice, ...). They are not part of a
   package.
 - **History**: the sentences said on this device. It helps the guesses.
+- **Word memory**: the words spelled or said on this device, with a count and the last
+  use. It helps the guesses and the Spell completions. "Clear history" clears it too.
 
 ## Run and build
 
@@ -52,55 +55,61 @@ opens full screen.
 
 ## Use the board
 
-- Tap a topic to open it. "Home" goes back to the topics.
-- A topic with more tiles than fit shows "Prev" and "Next". The board never scrolls.
+The app has one main screen. The sentence bar is at the top, the 5 best guesses for the
+next word are below it, and the concepts fill the rest.
+
+- A **concept** is a picture tile that opens a list of words or sentences, for example
+  "Feelings". The concepts are the picture topics, the word groups, and the sentence
+  topics of the package in one list. When two of them have the same label stem, they
+  merge into one concept ("Feelings" and "Feel"; "Needs & Help" and "Need"). The words
+  are deduped by label.
+- "Spell" is always the first concept, and "Said before" is the second one. "Said before"
+  lists her sentences, the most used first.
+- Tap a word to add it to the sentence. The concept stays open. Tap a sentence to put it
+  in the bar. A tile with "Say at once" also speaks at once.
+- "Home" goes back to the concepts. A concept with more tiles than fit shows "Prev" and
+  "Next". The board never scrolls.
 - "Delete" removes the last word. "Clear" removes the full sentence.
-- "Show big" shows the sentence full screen. "Flip" turns it upside down for a partner
-  on the other side of a table.
-- Suggestions above the board come from the sentences this device said before. Tap a
-  sentence chip to use it, or a "+ word" chip to add the word.
 - Hold the gear (top right) for 1 second to open Settings. A short tap does nothing, so
   the user does not open Settings by accident.
 
-## Sentence builder
-
-"Words" in the bottom bar opens the sentence builder. "Pictures" goes back to the board.
+### Guesses
 
 - The top row shows the 5 best guesses for the next word. A green tile adds several
   words at once. It shows only when the board is sure: the person said that sentence
   before, and the past sentences agree on the next words.
-- Below are the word groups of the package, such as "People" and "Feelings". An open
-  group puts its most likely words first. "More" shows the next page.
-- "Spell" opens an ABC keyboard. The top row then shows completions, and the typed
-  letters as the last tile, for a word the board does not know yet.
 - Guesses come from the package's corpus sentences and the sentences said on this
   device. Past sentences can decide at most 45% of a guess, so a history full of one
   topic does not push other words away.
+- A word she spelled that the corpus does not know takes the last guess slot.
 - With AI on, AI words fill the last 2 guess slots when they arrive. The first 3 guesses
   never move, so a tile does not change under the finger.
+
+### Spell
+
+"Spell" opens an ABC keyboard. The top row then shows single-word completions: her own
+words first (most used, then latest), then corpus and group words. The typed letters are
+the last tile, for a word the board does not know yet. The app remembers each spelled
+word and each word of a spoken sentence on this device.
+
+### Alternatives after Speak
+
+"Speak" reads the sentence and keeps it in the history. The top row then shows 4 large
+alternatives for the spoken sentence:
+
+- 2 blue "≈" tiles say the same thing another way: "I need water" → "I am thirsty".
+- 2 purple "↔" tiles say a related, opposite thing: "I feel hot" → "I feel cold".
+
+Tap one to replace the sentence and speak it. Any other tap goes back to the guesses.
+Without AI, the alternatives come from the package `followUps`, her past and corpus
+sentences with the same first 2 words, and the package `antonyms` (one word swapped for
+its opposite). With AI on, the AI writes them; a spinner shows until they arrive.
 
 To tune the default guesses, edit `src/lib/builder/corpus.json` or
 `src/lib/builder/groups.json`, then run
 `npx vitest run tests/unit/builder-eval.test.ts --silent=false`. It counts the taps to
 say 50 test sentences and 20 holdout sentences. Keep the test sentences out of the
 corpus; the test checks this.
-
-## Sentences page
-
-"Sentences" in the bottom bar opens the drill-down page. She picks a full short sentence,
-then refines it.
-
-1. The first screen shows sentence topics, such as "Need" and "Feel". "Said before"
-   lists her latest sentences.
-2. A topic shows its sentences, 4 at a time. "More" shows the next ones.
-3. A picked sentence goes into the sentence bar, ready for Speak. The panel then shows 4
-   follow-ups: 2 blue "more detail" tiles and 2 purple "change" tiles. Each follow-up can
-   be refined again.
-4. "Back" goes up one step. "Clear" in the sentence bar starts over.
-
-With AI on, the AI writes the follow-ups from the path and her recent sentences. A
-spinner shows until they arrive (about 1-1.5 s). Without AI, the follow-ups come from
-the package and her past sentences.
 
 ## Edit the words on the device
 
@@ -162,7 +171,7 @@ history, after a confirm. Old version 1 config files (`{"version": 1, ...}`) als
 ### Export
 
 - **Export words**: the package only.
-- **Export full backup**: the package, the settings, and the history.
+- **Export full backup**: the package, the settings, the history, and the word memory.
 
 Both are zip files. Neither ever holds the AI key or the AI address.
 
@@ -208,8 +217,9 @@ pets.zip
     { "id": "pets", "label": "Pets", "icon": { "kind": "file", "path": "images/dog.png" }, "sentences": ["Where is Rex?"] }
   ],
   "followUps": {
-    "Where is Rex?": { "detail": ["Is Rex in the garden?"], "change": ["Where is Mia?"] }
+    "Where is Rex?": { "similar": ["Have you seen Rex?"], "contrast": ["Rex is here"] }
   },
+  "antonyms": { "asleep": "awake" },
   "sentences": ["Rex wants to go out", "Mia is asleep"]
 }
 ```
@@ -222,7 +232,11 @@ pets.zip
   never loaded.
 - A full backup zip holds `backup.json` instead:
   `{"format": "talk-tiles-backup", "version": 2, "package": {...}, "settings": {...},
-  "history": [...]}`.
+  "history": [...], "words": [...]}`.
+- Old files with `followUps` as `{"detail": [...], "change": [...]}` still load: `detail`
+  becomes `similar`, and `change` becomes `contrast`.
+- `antonyms` maps a word or short phrase to its opposite, looked up both ways. A package
+  without it gets the defaults from `src/lib/drill/antonyms.json`.
 
 ## AI suggestions (optional)
 

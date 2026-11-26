@@ -1,75 +1,117 @@
 import { getActiveContent } from '../content';
 import { tokenize } from '../builder/engine';
-import type { FollowUps, Starter } from '../types';
+import type { FollowUps } from '../types';
 
-export type { FollowUps, Starter } from '../types';
+export type { FollowUps } from '../types';
 
-export interface Suggestion {
+export interface Alternative {
    text: string;
-   kind: 'detail' | 'change' | 'topic';
+   kind: 'similar' | 'contrast';
 }
 
-/** Suggestions per screen: 4 fill the panel as a 2 x 2 grid of very large tiles. */
-export const DRILL_COUNT = 4;
-export const RECENT_ID = 'recent';
-/** "Said before" shows this many of her latest sentences. */
-const RECENT_MAX = 12;
-
-/** The sentence topics of the active package. */
-export function getStarters(): Starter[] {
-   return getActiveContent().starters;
-}
-
-/** The sentences of a topic. "Said before" lists her latest sentences. */
-export function getStarterSentences(starter: Starter, history: readonly string[]): string[] {
-   return (starter.id === RECENT_ID) ? history.slice(0, RECENT_MAX) : starter.sentences;
-}
+/** Alternatives after Speak: 4 fill the guess row with large tiles. */
+export const ALTERNATIVE_COUNT = 4;
+/** The longest antonym key, in words: "don't want" is 2. */
+const ANTONYM_WORDS_MAX = 3;
 
 function getKey(text: string): string {
    return tokenize(text).join(' ');
 }
 
-/**
- * Follow-ups without AI. Hand-written ones come first. Her own past sentences
- * fill the gaps: ones that start with this sentence add detail, and ones that
- * start with the same 2 words change it. The other sentences on the screen
- * she came from fill the rest of "change".
- *
- * @param string text - the picked sentence
- * @param string[] siblings - the sentences shown next to it
- * @param string[] history - her past sentences, newest first
- *
- * @example getLocalFollowUps('I need help', [], []).detail[0] // 'I need help getting up'
- */
-export function getLocalFollowUps(text: string, siblings: readonly string[], history: readonly string[]): FollowUps {
-   const key = getKey(text);
-   const words = key.split(' ');
-   const stem = words.slice(0, 2).join(' ');
-   const handWritten = getActiveContent().followUps[text] ?? { detail: [], change: [] };
-   const pastLonger = history.filter((line) => {
-      const lineKey = getKey(line);
-      return lineKey.startsWith(`${key} `) && (lineKey !== key);
-   });
-   const pastSameStart = history.filter((line) => (words.length >= 2) && getKey(line).startsWith(`${stem} `) && (getKey(line) !== key));
-   const unique = (list: string[]) => [...new Map(list.map((line) => [getKey(line), line])).values()]
-      .filter((line) => getKey(line) !== key);
-   const detail = unique([...handWritten.detail, ...pastLonger]);
-   const detailKeys = new Set(detail.map(getKey));
-   const change = unique([...handWritten.change, ...pastSameStart, ...siblings]).filter((line) => !detailKeys.has(getKey(line)));
-   return { detail, change };
+/** Lower-case words without the punctuation at their ends, for antonym lookups. */
+function toPlain(word: string): string {
+   return word.toLowerCase().replace(/[‘’]/gu, '\'').replace(/^[^\p{L}\p{N}']+|[^\p{L}\p{N}']+$/gu, '');
 }
 
 /**
- * The 4 tiles for a picked sentence: 2 that add detail and 2 that change it.
- * When one side has fewer than 2, the other side fills the gap.
+ * Both directions of an antonym map: "hot" → "cold" also gives "cold" → "hot".
+ * An entry written in the map wins over one only reversed.
  */
-export function pickFour(followUps: FollowUps): Suggestion[] {
-   const detail = followUps.detail.map((text): Suggestion => ({ text, kind: 'detail' }));
-   const change = followUps.change.map((text): Suggestion => ({ text, kind: 'change' }));
-   const half = DRILL_COUNT / 2;
-   const first = [...detail.slice(0, half), ...change.slice(0, half)];
-   const rest = [...detail.slice(half), ...change.slice(half)];
-   return [...first, ...rest].slice(0, DRILL_COUNT);
+export function getAntonymLookup(antonyms: Readonly<Record<string, string>>): Map<string, string> {
+   const lookup = new Map<string, string>();
+   for (const [key, value] of Object.entries(antonyms)) {
+      if (!lookup.has(value.toLowerCase())) {
+         lookup.set(value.toLowerCase(), key.toLowerCase());
+      }
+   }
+   for (const [key, value] of Object.entries(antonyms)) {
+      lookup.set(key.toLowerCase(), value.toLowerCase());
+   }
+   return lookup;
+}
+
+/**
+ * Sentences with one word (or short phrase) swapped for its antonym, one per
+ * match. Matches go left to right, longest first, and do not overlap, so
+ * "don't like" swaps whole and its "like" does not swap again.
+ *
+ * @param string text - the spoken sentence
+ * @param Record antonyms - word → opposite word; looked up in both directions
+ * @return string[] - one sentence per swapped word, in sentence order
+ *
+ * @example getAntonymSwaps('I feel hot', { hot: 'cold' }) // ['I feel cold']
+ */
+export function getAntonymSwaps(text: string, antonyms: Readonly<Record<string, string>>): string[] {
+   const lookup = getAntonymLookup(antonyms);
+   const words = text.trim().split(/\s+/u).filter(Boolean);
+   const plain = words.map(toPlain);
+   const swaps: string[] = [];
+   let index = 0;
+   while (index < words.length) {
+      const size = [ANTONYM_WORDS_MAX, 2, 1]
+         .find((length) => (index + length <= words.length) && lookup.has(plain.slice(index, index + length).join(' '))) ?? 0;
+      if (!size) {
+         index++;
+         continue;
+      }
+      const opposite = lookup.get(plain.slice(index, index + size).join(' '))!;
+      const tail = words[index + size - 1].match(/[^\p{L}\p{N}']+$/u)?.[0] ?? '';
+      const isCapital = (index === 0) && /^\p{Lu}/u.test(words[0]) && (plain[0] !== 'i');
+      const swapped = isCapital ? `${opposite[0].toUpperCase()}${opposite.slice(1)}` : opposite;
+      swaps.push([...words.slice(0, index), `${swapped}${tail}`, ...words.slice(index + size)].join(' '));
+      index += size;
+   }
+   return swaps;
+}
+
+/**
+ * Alternatives without AI. Similar: hand-written ones, then her past sentences
+ * and corpus sentences that start with the same 2 words. Contrast: hand-written
+ * ones, then antonym swaps. A sentence never shows on both sides, and never
+ * repeats the spoken one.
+ *
+ * @param string text - the spoken sentence
+ * @param string[] history - her past sentences, newest first
+ *
+ * @example getLocalFollowUps('I feel hot', []).contrast // ['I feel cold']
+ */
+export function getLocalFollowUps(text: string, history: readonly string[]): FollowUps {
+   const content = getActiveContent();
+   const key = getKey(text);
+   const words = key.split(' ');
+   const stem = words.slice(0, 2).join(' ');
+   const handWritten = content.followUps[text] ?? { similar: [], contrast: [] };
+   const sameStart = [...history, ...content.sentences]
+      .filter((line) => (words.length >= 2) && getKey(line).startsWith(`${stem} `));
+   const unique = (list: string[]) => [...new Map(list.map((line) => [getKey(line), line])).values()]
+      .filter((line) => getKey(line) !== key);
+   const contrast = unique([...handWritten.contrast, ...getAntonymSwaps(text, content.antonyms)]);
+   const contrastKeys = new Set(contrast.map(getKey));
+   const similar = unique([...handWritten.similar, ...sameStart]).filter((line) => !contrastKeys.has(getKey(line)));
+   return { similar, contrast };
+}
+
+/**
+ * The 4 alternative tiles: 2 similar and 2 contrast. When one side has fewer
+ * than 2, the other side fills the gap.
+ */
+export function pickAlternatives(followUps: FollowUps): Alternative[] {
+   const similar = followUps.similar.map((text): Alternative => ({ text, kind: 'similar' }));
+   const contrast = followUps.contrast.map((text): Alternative => ({ text, kind: 'contrast' }));
+   const half = ALTERNATIVE_COUNT / 2;
+   const first = [...similar.slice(0, half), ...contrast.slice(0, half)];
+   const rest = [...similar.slice(half), ...contrast.slice(half)];
+   return [...first, ...rest].slice(0, ALTERNATIVE_COUNT);
 }
 
 function cleanSentences(value: unknown): string[] {
@@ -83,10 +125,10 @@ function cleanSentences(value: unknown): string[] {
 }
 
 /**
- * Reads AI follow-ups from a chat completion body. Takes the outermost {...},
+ * Reads AI alternatives from a chat completion body. Takes the outermost {...},
  * since models sometimes wrap JSON in prose or a code fence.
  *
- * @return FollowUps | null - null without at least DRILL_COUNT usable sentences
+ * @return FollowUps | null - null without at least ALTERNATIVE_COUNT usable sentences
  */
 export function parseFollowUps(body: unknown): FollowUps | null {
    const content = (body as { choices?: { message?: { content?: unknown } }[] })?.choices?.[0]?.message?.content;
@@ -99,9 +141,9 @@ export function parseFollowUps(body: unknown): FollowUps | null {
       return null;
    }
    try {
-      const parsed = JSON.parse(content.slice(start, end + 1)) as { detail?: unknown; change?: unknown };
-      const result = { detail: cleanSentences(parsed.detail), change: cleanSentences(parsed.change) };
-      return ((result.detail.length + result.change.length) >= DRILL_COUNT) ? result : null;
+      const parsed = JSON.parse(content.slice(start, end + 1)) as { similar?: unknown; contrast?: unknown };
+      const result = { similar: cleanSentences(parsed.similar), contrast: cleanSentences(parsed.contrast) };
+      return ((result.similar.length + result.contrast.length) >= ALTERNATIVE_COUNT) ? result : null;
    } catch {
       return null;
    }

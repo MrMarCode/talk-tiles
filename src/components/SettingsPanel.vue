@@ -11,6 +11,7 @@ import { clampCols, clampRows, GRID_LIMITS } from '../lib/paging';
 import { formatPercent, SCALE_MAX, SCALE_MIN, SCALE_STEP } from '../lib/scale';
 import { isSpeechSupported, speak, voices } from '../lib/speech';
 import type { AiSettings, Backup, ContentPackage, HistoryEntry, Settings } from '../lib/types';
+import type { WordEntry } from '../lib/word-memory';
 
 const content = defineModel<ContentPackage>('content', { required: true });
 const settings = defineModel<Settings>('settings', { required: true });
@@ -19,6 +20,8 @@ const props = defineProps<{
    /** True when a key is saved; the panel never gets or shows the key itself. */
    hasKey: boolean;
    history: HistoryEntry[];
+   /** Her remembered words: shown as a count, saved in a full backup. */
+   words: WordEntry[];
    assetStore: AssetStore;
    isSaved: boolean;
 }>();
@@ -112,7 +115,7 @@ async function exportWords(): Promise<void> {
 }
 
 async function exportBackup(): Promise<void> {
-   const backup = createBackup(toRaw(content.value), toRaw(settings.value), toRaw(props.history));
+   const backup = createBackup(toRaw(content.value), toRaw(settings.value), toRaw(props.history), toRaw(props.words));
    download(await buildExportZip(BACKUP_FILE, backup, props.assetStore), `talk-tiles-backup-${getDate()}.zip`);
 }
 
@@ -184,7 +187,7 @@ function resetWords(): void {
 }
 
 function clearHistory(): void {
-   if (window.confirm('Delete the list of recent sentences?')) {
+   if (window.confirm('Delete the recent sentences and the remembered words?')) {
       emit('clearHistory');
    }
 }
@@ -235,7 +238,7 @@ function clearHistory(): void {
             </label>
             <label class="row check">
                <input v-model="settings.suggestions" type="checkbox" />
-               <span>Show suggestions above the board</span>
+               <span>Show next-word guesses above the topics</span>
             </label>
             <label class="row">
                <span class="name">Ignore repeat taps within <output>{{ settings.tapGuardMs }} ms</output></span>
@@ -302,10 +305,13 @@ function clearHistory(): void {
 
          <section class="card">
             <h2>History</h2>
-            <p class="note">The sentences said on this device help the guesses. They stay on this device, and only a full backup holds them.</p>
+            <p class="note">
+               The sentences said and the words spelled on this device help the guesses. They stay on this
+               device, and only a full backup holds them. "Clear history" deletes both.
+            </p>
             <div class="row">
-               <span class="name">Sentences in history: {{ history.length }}</span>
-               <button type="button" class="big-btn" :disabled="!history.length" @click="clearHistory">Clear history</button>
+               <span class="name">Sentences in history: {{ history.length }}; remembered words: {{ words.length }}</span>
+               <button type="button" class="big-btn" :disabled="!history.length && !words.length" @click="clearHistory">Clear history</button>
             </div>
          </section>
 

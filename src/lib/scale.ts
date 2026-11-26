@@ -9,7 +9,6 @@ const BASE_PX = {
    label: 22,
    barHeight: 140,
    coreHeight: 92,
-   suggestHeight: 56,
    navHeight: 76,
    sentenceText: 36,
 } as const;
@@ -46,24 +45,4 @@ export function getScaleVars(scale: number): Record<string, string> {
 
 export function formatPercent(scale: number): string {
    return `${Math.round(clampScale(scale) * 100)}%`;
-}
-
-/**
- * Font size for the full-screen "Show big" view: shorter sentences get bigger
- * text, so a partner can read it from across a table.
- *
- * @param number length - sentence length in characters
- * @return string - CSS size in vmin
- */
-export function getBigTextSize(length: number): string {
-   if (length <= 16) {
-      return '16vmin';
-   }
-   if (length <= 40) {
-      return '11vmin';
-   }
-   if (length <= 90) {
-      return '8vmin';
-   }
-   return '6vmin';
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { clampScale, formatPercent, getBigTextSize, getScaleVars, scalePx } from '../../src/lib/scale';
+import { clampScale, formatPercent, getScaleVars, scalePx } from '../../src/lib/scale';
 
 describe('clampScale', () => {
 
@@ -42,18 +42,6 @@ describe('scalePx and formatPercent', () => {
 
    it('formats a scale as a percent', () => {
       expect(formatPercent(1.35)).toBe('135%');
-   });
-
-});
-
-describe('getBigTextSize', () => {
-
-   it('uses the largest text for a short sentence', () => {
-      expect(getBigTextSize(10)).toBe('16vmin');
-   });
-
-   it('uses smaller text as the sentence gets longer', () => {
-      expect([getBigTextSize(30), getBigTextSize(80), getBigTextSize(200)]).toEqual(['11vmin', '8vmin', '6vmin']);
    });
 
 });

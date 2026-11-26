@@ -2,6 +2,7 @@ import vocab from './default-vocab.json';
 import corpus from './builder/corpus.json';
 import groupsJson from './builder/groups.json';
 import drillJson from './drill/sentences.json';
+import antonymsJson from './drill/antonyms.json';
 import meta from './default-package.json';
 import type { Category, CategoryColor, ContentPackage, FollowUps, Settings, Starter, Tile, TileIcon, WordGroup } from './types';
 import { CATEGORY_COLORS, PACKAGE_FORMAT } from './types';
@@ -120,7 +121,8 @@ export function getDefaultPackage(): ContentPackage {
          sentences: [...starter.sentences],
       })),
       followUps: Object.fromEntries(Object.entries(followUps)
-         .map(([key, value]) => [key, { detail: [...value.detail], change: [...value.change] }])),
+         .map(([key, value]) => [key, { similar: [...value.similar], contrast: [...value.contrast] }])),
+      antonyms: { ...(antonymsJson as Record<string, string>) },
       sentences: [...(corpus as string[])],
    };
 }

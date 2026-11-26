@@ -4,6 +4,7 @@ import { getDefaultPackage } from './defaults';
 import { HISTORY_KEY, parseHistory } from './history';
 import { getConfigSettings, serializePackage, validatePackage } from './package';
 import { readApiKey, setApiKey } from './secrets';
+import { parseWords, WORDS_KEY, type WordEntry } from './word-memory';
 import type { AiSettings, ContentPackage, HistoryEntry, Settings } from './types';
 
 export const PACKAGE_KEY = 'talk-tiles:package';
@@ -89,6 +90,14 @@ export function loadHistory(storage: ReadStore = getStorage(), now = new Date())
 
 export function saveHistory(history: readonly HistoryEntry[], storage: WriteStore = getStorage()): boolean {
    return writeText(HISTORY_KEY, JSON.stringify(history), storage);
+}
+
+export function loadWords(storage: ReadStore = getStorage(), now = new Date()): WordEntry[] {
+   return parseWords(readText(WORDS_KEY, storage), now);
+}
+
+export function saveWords(words: readonly WordEntry[], storage: WriteStore = getStorage()): boolean {
+   return writeText(WORDS_KEY, JSON.stringify(words), storage);
 }
 
 export function loadAiSettings(storage: ReadStore = getStorage()): AiSettings {

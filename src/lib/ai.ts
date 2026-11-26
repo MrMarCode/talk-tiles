@@ -229,45 +229,42 @@ export function normalizeAiSettings(raw: unknown): AiSettings {
 function getFollowUpPrompt(): string {
    return [
       getAboutUser(),
-      'On the Sentences page they pick a full short sentence, then refine it.',
-      'Reply with JSON only, no prose: {"detail": [...], "change": [...]}.',
-      '"detail": 3 more specific versions of the picked sentence (add who, what, when, how).',
-      '"change": 3 sentences with the same kind of thought but a different subject or object,',
-      'or a different way to say it.',
+      'They just said a sentence; offer alternatives to say next.',
+      'Reply with JSON only, no prose: {"similar": [...], "contrast": [...]}.',
+      '"similar": 2 or 3 sentences with the same meaning, reworded or with a small change',
+      '(e.g. "I\'m thirsty" → "Can I have a drink?").',
+      '"contrast": 2 or 3 sentences with a related but opposite or contrasting idea',
+      '(e.g. "I feel hot" → "I feel cold"; "I like this" → "I don\'t like this").',
       'First person, plain everyday English, at most 9 words each. Match how they talk in their recent sentences.',
    ].join(' ');
 }
 
-/**
- * Chat messages for the follow-ups of a picked sentence: the sentence, the
- * path that led to it, and the last sentences this person said.
- */
-export function buildFollowUpMessages(text: string, path: readonly string[], history: readonly string[]): ChatMessage[] {
+/** Chat messages for the alternatives of a spoken sentence, with the last sentences this person said. */
+export function buildFollowUpMessages(text: string, history: readonly string[]): ChatMessage[] {
    const recent = history.slice(0, HISTORY_IN_PROMPT);
    const recentText = recent.length ? recent.map((line) => `- ${line}`).join('\n') : '(none yet)';
    return [
       { role: 'system', content: getFollowUpPrompt() },
-      { role: 'user', content: `Recent sentences:\n${recentText}\n\nPath: ${path.join(' > ')}\nPicked sentence: ${text}` },
+      { role: 'user', content: `Recent sentences:\n${recentText}\n\nSpoken sentence: ${text}` },
    ];
 }
 
 /**
- * Asks the AI for follow-ups of a picked sentence. Throws on network, HTTP,
- * or parse errors; the caller falls back to the local follow-ups.
+ * Asks the AI for alternatives of a spoken sentence. Throws on network, HTTP,
+ * or parse errors; the caller falls back to the local alternatives.
  */
 export async function fetchAiFollowUps(
    settings: AiSettings,
    text: string,
-   path: readonly string[],
    history: readonly string[],
    signal?: AbortSignal,
    fetchImpl: typeof fetch = fetch,
    readKey: KeyReader = readApiKey,
 ): Promise<FollowUps> {
-   const body = await postChat(settings, buildFollowUpMessages(text, path, history), 400, signal, fetchImpl, readKey);
+   const body = await postChat(settings, buildFollowUpMessages(text, history), 400, signal, fetchImpl, readKey);
    const followUps = parseFollowUps(body);
    if (!followUps) {
-      throw new Error('AI reply had no usable follow-ups');
+      throw new Error('AI reply had no usable alternatives');
    }
    return followUps;
 }

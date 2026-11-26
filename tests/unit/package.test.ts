@@ -16,12 +16,49 @@ function makePackage(overrides: Partial<ContentPackage> = {}): ContentPackage {
       groups: [],
       starters: [],
       followUps: {},
+      antonyms: {},
       sentences: [],
       ...overrides,
    };
 }
 
 describe('validatePackage', () => {
+
+   it('maps old {detail, change} follow-ups to {similar, contrast}', () => {
+      const raw = { ...makePackage(), followUps: { 'I need water': { detail: ['I am thirsty'], change: ['I am not thirsty'] } } };
+      const result = validatePackage(raw);
+      expect(result.ok && result.package.followUps['I need water']).toEqual({ similar: ['I am thirsty'], contrast: ['I am not thirsty'] });
+   });
+
+   it('reads follow-ups in the new {similar, contrast} shape', () => {
+      const raw = { ...makePackage(), followUps: { 'I feel hot': { similar: ['I am warm'], contrast: ['I feel cold'] } } };
+      const result = validatePackage(raw);
+      expect(result.ok && result.package.followUps['I feel hot']).toEqual({ similar: ['I am warm'], contrast: ['I feel cold'] });
+   });
+
+   it('gives the default antonyms to a package without any', () => {
+      const { antonyms: _antonyms, ...raw } = makePackage();
+      const result = validatePackage(raw);
+      expect(result.ok && result.package.antonyms.hot).toBe('cold');
+   });
+
+   it('lower-cases antonyms and drops an empty one', () => {
+      const result = validatePackage({ ...makePackage(), antonyms: { Hot: 'COLD', big: '' } });
+      expect(result.ok && result.package.antonyms).toEqual({ hot: 'cold' });
+   });
+
+   it('reads the remembered words of a full backup', () => {
+      const words = [{ word: 'zorbo', count: 2, lastUsed: '2026-11-20T10:00:00.000Z' }];
+      const backup = createBackup(getDefaultPackage(), DEFAULT_SETTINGS, [], words);
+      const result = parseImport(JSON.parse(JSON.stringify(backup)));
+      expect(result.ok && (result.kind === 'backup') && result.backup.words).toEqual(words);
+   });
+
+   it('restores no remembered words from an old backup without them', () => {
+      const { words: _words, ...backup } = createBackup(getDefaultPackage(), DEFAULT_SETTINGS, []);
+      const result = parseImport(JSON.parse(JSON.stringify(backup)));
+      expect(result.ok && (result.kind === 'backup') && result.backup.words).toEqual([]);
+   });
 
    it('round-trips a serialized package', () => {
       const pkg = getDefaultPackage();
@@ -139,14 +176,20 @@ describe('mergePackages', () => {
    });
 
    it('unions corpus sentences and follow-ups', () => {
-      const base = makePackage({ sentences: ['I like tea'], followUps: { 'I like tea': { detail: ['I like green tea'], change: [] } } });
+      const base = makePackage({ sentences: ['I like tea'], followUps: { 'I like tea': { similar: ['I like green tea'], contrast: [] } } });
       const extra = makePackage({
          sentences: ['i like tea', 'I like cake'],
-         followUps: { 'I like tea': { detail: ['I like green tea', 'I like hot tea'], change: ['I like coffee'] } },
+         followUps: { 'I like tea': { similar: ['I like green tea', 'I love tea'], contrast: ['I don\'t like tea'] } },
       });
       const result = mergePackages(base, extra).package;
       expect([result.sentences, result.followUps['I like tea']])
-         .toEqual([['I like tea', 'I like cake'], { detail: ['I like green tea', 'I like hot tea'], change: ['I like coffee'] }]);
+         .toEqual([['I like tea', 'I like cake'], { similar: ['I like green tea', 'I love tea'], contrast: ['I don\'t like tea'] }]);
+   });
+
+   it('adds new antonyms and keeps the base ones', () => {
+      const base = makePackage({ antonyms: { hot: 'cold' } });
+      const extra = makePackage({ antonyms: { hot: 'warm', big: 'small' } });
+      expect(mergePackages(base, extra).package.antonyms).toEqual({ hot: 'cold', big: 'small' });
    });
 
    it('keeps the core row and name of the base', () => {

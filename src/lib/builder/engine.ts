@@ -237,7 +237,7 @@ export function getDisplay(token: string): string {
    return current.displayForms.get(token) ?? token;
 }
 
-function toGuess(tokens: string[], source: Guess['source']): Guess {
+export function toGuess(tokens: string[], source: Guess['source']): Guess {
    return { tokens, label: tokens.map(getDisplay).join(' ').replace(/ \?$/u, '?'), source };
 }
 
@@ -281,12 +281,19 @@ export function getGuesses(prefix: readonly string[], history: readonly string[]
    return [...(sure ? [sure] : []), ...words].slice(0, count);
 }
 
+/** True when the base corpus has the word, so the guesses can already offer it. */
+export function isKnownWord(token: string): boolean {
+   return getBaseModel().counts.get('')?.has(token) ?? false;
+}
+
 /**
- * Words that start with the typed letters, for the Spell keyboard: words she
- * said before, base corpus words, and group words, most likely first.
+ * Words that start with the typed letters, for the Spell keyboard. Her own
+ * words come first, in her order; then words she said before, base corpus
+ * words, and group words, most likely first.
  *
  * @param string letters - typed letters, any case
  * @param string[] extraWords - group and board words that the corpus may lack
+ * @param string[] ownWords - her remembered words, best first (see word-memory.ts)
  * @return Guess[] - at most `count` single-word guesses
  *
  * @example completeWord('mus', [], [], []) // [{ label: 'music' }, ...]
@@ -297,6 +304,7 @@ export function completeWord(
    history: readonly string[],
    extraWords: readonly string[],
    count = GUESS_COUNT,
+   ownWords: readonly string[] = [],
 ): Guess[] {
    const start = letters.trim().toLowerCase();
    if (!start) {
@@ -305,11 +313,18 @@ export function completeWord(
    const probs = getWordProbs(prefix, history);
    const unigram = getDistribution(getBaseModel(), []);
    const historyWords = new Set(history.flatMap(tokenize));
-   const vocab = new Set([...getBaseModel().counts.get('')!.keys(), ...historyWords, ...extraWords.map((word) => word.toLowerCase())]);
+   const vocab = new Set([
+      ...getBaseModel().counts.get('')!.keys(),
+      ...historyWords,
+      ...extraWords.map((word) => word.toLowerCase()),
+      ...ownWords,
+   ]);
    const score = (word: string) => (probs.get(word) ?? 0) + (0.01 * (unigram.get(word) ?? 0)) + (historyWords.has(word) ? 0.001 : 0);
+   const ownRank = new Map(ownWords.map((word, index) => [word, index]));
+   const rank = (word: string) => ownRank.get(word) ?? Number.POSITIVE_INFINITY;
    return [...vocab]
       .filter((word) => word.startsWith(start) && (word !== END) && (word !== START))
-      .sort((a, b) => (score(b) - score(a)) || (a.length - b.length))
+      .sort((a, b) => ((rank(a) - rank(b)) || 0) || (score(b) - score(a)) || (a.length - b.length))
       .slice(0, count)
       .map((word) => toGuess([word], 'base'));
 }
