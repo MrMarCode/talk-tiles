@@ -140,3 +140,16 @@ test('Spell completes a word from word memory', async ({ page }, testInfo) => {
    await expect(guesses.getByRole('button').first()).toHaveAccessibleName('Add zib');
    await page.screenshot({ path: `${SCREEN_DIR}/spell-${name}.png` });
 });
+
+test('touch and hold opens no browser menu, except in text fields', async ({ page }) => {
+   await page.goto('./');
+   const isBlocked = (selector: string) => page.evaluate((sel) => {
+      const event = new MouseEvent('contextmenu', { bubbles: true, cancelable: true });
+      document.querySelector(sel)!.dispatchEvent(event);
+      return event.defaultPrevented;
+   }, selector);
+   await page.evaluate(() => document.body.append(Object.assign(document.createElement('input'), { id: 'probe' })));
+
+   expect(await isBlocked('[data-testid="concepts"] button')).toBe(true);
+   expect(await isBlocked('#probe')).toBe(false);
+});
